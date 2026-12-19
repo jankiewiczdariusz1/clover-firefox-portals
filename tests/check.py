@@ -101,3 +101,5 @@ with tempfile.TemporaryDirectory() as tmp:
     toolbar.install(profile, label="pl")
     assert b":lang(pl)" not in css.read_bytes() and "Tłumacz" in css.read_text()
     assert toolbar.START not in user.read_bytes()
+
+sp.run([sys.executable, "-IB", str(root/"tests"/"local.py")], check=True)

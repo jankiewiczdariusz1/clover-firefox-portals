@@ -43,3 +43,26 @@ textarea{display:block;width:100%;border:1px solid var(--edge);background:var(--
 #language .row button{font-size:13px;padding:8px 4px}
 #language #feedback{margin-bottom:8px}
 [hidden]{display:none!important}
+
+#preview{width:100%;font-weight:650;color:#082e24;background:var(--accent);border:0}
+#formStatus{color:#e0f7ed}
+#rows{max-height:280px;overflow:auto}
+#rows label{display:flex;gap:6px;align-items:center;overflow-wrap:anywhere}
+#rows div>input{width:100%}
+#apply{background:#08664f;color:white;flex:2}
+
+#goal{width:100%}
+#guideStatus{white-space:pre-line}
+#desk,#run,#locate{background:#08664f;color:white}
+#desk{flex:1.55}
+#run{width:100%;margin-top:16px}
+body.desk{width:min(100%,960px);margin:2vh auto;font-size:16px}
+.desk main{padding-block:0}
+.desk textarea{font-size:15px;line-height:1.6}
+.desk h2{margin-top:6px;font-size:18px}
+.desk p,.desk label{font-size:14px}
+.desk label{font-weight:600}
+.desk .row{margin-block:18px}
+.desk .columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#notice{color:var(--green);font-weight:600}
+@media(max-width:680px){.desk .columns{grid-template-columns:1fr}.desk .row{flex-wrap:wrap}}

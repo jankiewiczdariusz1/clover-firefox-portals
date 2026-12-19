@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Clover Portals · Local AI</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="prompts.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body class="desk">
+  <header><img src="icon.svg" width="36" height="36" alt=""><h1>Clover <span>Portals</span></h1></header>
+  <main>
+    <h2 id="title"></h2>
+    <p id="privacy"></p>
+    <div class="row"><button id="pdf"></button><input id="file" type="file" accept=".pdf,application/pdf" hidden>
+      <button id="voice">Clover Voice</button><button id="clear"></button></div>
+    <p role="status" id="notice"></p>
+    <div class="columns">
+      <div>
+        <label for="source" id="inputLabel"></label>
+        <textarea id="source" rows="16" spellcheck="false" maxlength="8000" autocomplete="off"></textarea>
+        <div class="pair">
+          <div><label for="task" id="mode"></label><select id="task"></select></div>
+          <div><label for="lang" id="language"></label><select id="lang"></select></div>
+        </div>
+        <button id="run"></button>
+      </div>
+      <div>
+        <label for="out" id="answer"></label>
+        <textarea id="out" rows="16" spellcheck="false" readonly autocomplete="off"></textarea>
+        <p id="status" role="status"></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

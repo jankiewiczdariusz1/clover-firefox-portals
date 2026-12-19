@@ -23,12 +23,24 @@ class Site(http.server.BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path.startswith('/stage/'):
+            print(self.path,flush=True)
+            if "failed" in self.path:
+                self.server.failed = True
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
         self.end_headers()
         self.wfile.write(b'<html lang="en"><nav><a href="/settings">Settings</a></nav>'
                          b'<p id="sample">This is an example of a short passage taken from a page.</p>'
                          b'<form><p id="private">Never include this</p></form>'
+                         b'<form><label>First name<input name="first"></label><input autocomplete="family-name">'
+                         b'<input type=email id="email"><input name="city"><input name="phone" readonly>'
+                         b'<input type=tel name="otp"><input type=email hidden><input name="company" value="Keep">'
+                         b'<input name="email" type=checkbox><input type=email style="opacity:0"></form><form><input type=email><input autocomplete="cc-name"></form>'
+                         b'<form><input type=email><input type=password></form>'
+                         b'<form action="https://example.org/"><input type=email></form>'
+                         b'<article><p>Orchard report</p><form><p>Private</p></form></article>'
+                         b'<p role="alert">403 Access denied</p>'
                          + b'<p>This paragraph is written in English and covers the way to translate a website.</p>'*20
                          + b'</html>')
 
@@ -55,6 +67,8 @@ def run(home, server):
     file = ext / "catalog.js"
     file.write_text(file.read_text().replace("https://github.com", origin)
                     .replace('u.protocol !== "https:"', 'u.protocol !== "http:"'))
+    file = ext / "fields.js"
+    file.write_text(file.read_text().replace('action.protocol!=="https:"','action.protocol!=="http:"'))
     file = ext / "probe.js"
     file.write_text(file.read_text().replace('u.protocol !== "https:"', 'u.protocol !== "http:"'))
     shutil.copyfile(ROOT/"toolbar"/"translate.css",ext/"translate.css")
@@ -89,6 +103,56 @@ browser.tabs.onUpdated.addListener(async (id, info) => {
   if (!el("draft").value.includes("This is an example") || el("review").hidden) return;
   el("clear").click();
   if (el("source").value || el("draft").value) return;
+  win.document.querySelector('[data-view="forms"]').click();
+  const read=async code=>(await browser.tabs.executeScript(id,{code}))[0];
+  const preview=async()=>{
+    await el("preview").onclick();
+    return Array.from(el("rows").children);
+  };
+  const log = stage=>fetch(tab.url+"stage/"+encodeURIComponent(stage));
+  const rows=await preview();
+  await log(rows.length+"-"+el("formStatus").textContent);
+
+  if (rows.length!==4) return;
+  el("card").value="Imię: Ada\\nNazwisko: Example\\nEmail: test@example.org\\nMiasto: Paris";
+  el("propose").click();
+  if (rows.map(r=>r.lastChild.value).join("|")!=="Ada|Example|test@example.org|Paris") return;
+  for (const [i,row] of rows.entries()){
+    if (row.querySelector("input").checked) return;
+    row.querySelector("input").checked=i!==1;
+
+  }
+  if (await read('document.querySelector("input").value')) return;
+  await read('document.querySelector("[name=city]").name="password"');
+  await el("apply").onclick();
+  await log(el("formStatus").textContent);
+  if (await read('Array.from(document.querySelectorAll("input")).slice(0,4).map(n=>n.value).join("|")')!=="Ada||test@example.org|") return;
+  await read('document.getElementById("email").value="edit@example.org"');
+  await el("undo").onclick();
+  await log(el("formStatus").textContent);
+  if (await read('document.querySelector("input").value') || await read('document.getElementById("email").value')!=="edit@example.org") return;
+  const errors=await win.pageRequest("errors");
+  if (errors.errors.join()!=="denied") return;
+  const article=await win.pageRequest("article");
+  if (article.text!=="Orchard report") return;
+  const targets=await win.pageRequest("targets");
+  if (targets.choices.join()!=="settings") return;
+  if (!(await win.pageRequest("guide",{choice:"settings"},targets)).ok) return;
+  if ((await win.pageRequest("guide",{choice:"delete"},targets)).ok) return;
+  const guard=await browser.runtime.sendNativeMessage("pl.clover.portals_local",{op:"unknown"});
+  if (guard.error!=="unavailable") return;
+  const key=crypto.randomUUID();
+  globalThis.cloverDrafts.set(key,{text:article.text,task:"summary",lang:"pl"});
+  const desk=document.createElement("iframe");
+  desk.src=browser.runtime.getURL("desk.html")+"#"+key;
+  document.body.append(desk);
+  await new Promise(resolve=>desk.onload=resolve);
+  await new Promise(resolve=>setTimeout(resolve,300));
+  const field=k=>desk.contentDocument.getElementById(k);
+  if (globalThis.cloverDrafts.has(key) || field("source").value!==article.text) return;
+  field("clear").click();
+  if (field("source").value) return;
+  await log("desk-and-guide-ok");
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = browser.runtime.getURL("translate.css");
@@ -108,9 +172,36 @@ browser.tabs.onUpdated.addListener(async (id, info) => {
   if (colour() !== 'rgb(0, 100, 73)') return;
   bar.setAttribute('usertyping','true');
   if (getComputedStyle(control).display !== 'none') return;
+  await read('document.querySelectorAll("form").forEach(n=>n.remove()); true');
   await inspect();
 });
 """)
+    with_model = os.environ.get("CLOVER_TEST_LOCAL") == "1"
+    if with_model:
+        import base64
+        import io
+        from reportlab.pdfgen.canvas import Canvas
+        sample = io.BytesIO()
+        pdf = Canvas(sample)
+        pdf.drawString(30, 750, "The orchard has 14 apple trees. Picking begins on Monday.")
+        pdf.save()
+        check = """
+  field("clear").click();
+  const data = atob("SAMPLE_DATA");
+  const input = new desk.contentWindow.DataTransfer();
+  input.items.add(new desk.contentWindow.File([Uint8Array.from(data, c=>c.charCodeAt(0))],
+    'test.pdf',{type:'application/pdf'}));
+  field('file').files=input.files;
+  await log("files-"+field("file").files.length);
+  await field('file').onchange();
+  if (!field('source').value.includes("14 apple")) {const direct=await browser.runtime.sendNativeMessage("pl.clover.portals_local",{op:"pdf",data:btoa(data)});
+    await log("pdf-failed-"+field("notice").textContent+"-"+(direct.error||"direct-ok"));return;}
+  await log("pdf-ok");
+  await field('run').onclick();
+  if (!field('out').value.includes("14")) {await log("ai-failed");return;}
+  await log("local-ai-ok");
+""".replace("SAMPLE_DATA",base64.b64encode(sample.getvalue()).decode())
+        file.write_text(file.read_text().replace('  field("clear").click();', check+'  field("clear").click();'))
     with tempfile.TemporaryFile() as logs:
         proc = subprocess.Popen([sys.argv[1], "run", "-s", str(ext), "-f", sys.argv[2],
                                  "--no-reload", "--no-input", "--start-url", "about:blank",
@@ -125,8 +216,10 @@ browser.tabs.onUpdated.addListener(async (id, info) => {
                 raise RuntimeError("Firefox host not connected")
             assert call("open", "router") == {"ok": False}
             assert call("open", "github") == {"ok": True, "opened": "github"}
-            for _ in range(30):
+            for _ in range(380 if with_model else 30):
                 time.sleep(.3)
+                if getattr(server,"failed",False):
+                    raise RuntimeError("Browser fixture failed")
                 result = call("status")
                 if result.get("highlighted"):
                     break

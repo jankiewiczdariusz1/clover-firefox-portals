@@ -1,3 +1,10 @@
+# 1.3.0
+
+- English and Polish contact preview, optional labelled contact card, per-field opt-in and undo (first trialled in 1.2.0).
+- Local error hints, AI-guided highlighting and a separate review tab for article text, PDF and voice dictation.
+- Linux helper for local Ollama, Poppler and Clover Voice status, separate from the shortcut CLI.
+- Optional AMO signing preflight and verified temporary ZIP updates on KDE.
+
 # 1.1.0
 
 - Separate, reversible Linux toolbar style for Firefox page translation.

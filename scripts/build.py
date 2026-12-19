@@ -8,7 +8,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ("background.js", "catalog.js", "icon.svg", "manifest.json", "popup.css",
-         "popup.html", "popup.js", "probe.js", "assistant.js", "excerpt.js", "prompts.js")
+         "popup.html", "popup.js", "probe.js", "assistant.js", "excerpt.js", "prompts.js",
+         "fields.js", "forms.js", "guide.js", "tools.js", "desk.html", "desk.js")
 
 
 def build():

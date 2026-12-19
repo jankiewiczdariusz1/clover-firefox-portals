@@ -10,6 +10,7 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import portals
+import local
 
 home = Path.home()
 executable = home / ".local/bin/clover-portals"
@@ -18,6 +19,12 @@ payload = {"name": portals.HOST, "description": "Clover Firefox Portals local br
            "path": str(executable), "type": "stdio", "allowed_extensions": [portals.EXTENSION]}
 files = {executable: (Path(portals.__file__).read_bytes(), 0o700),
          manifest: ((json.dumps(payload, indent=2) + "\n").encode(), 0o600)}
+
+
+helper = home / ".local/bin/clover-portals-local"
+descriptor = {**payload, "name": local.HOST, "path": str(helper), "description": "Clover Portals local tools"}
+files[helper] = (Path(local.__file__).read_bytes(), 0o700)
+files[manifest.with_name(local.HOST + ".json")] = ((json.dumps(descriptor, indent=2) + "\n").encode(), 0o600)
 
 
 def main():

@@ -2,17 +2,30 @@
 
 **[Polski](README.pl.md) · [Download](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest) · [Codex skill](skills/firefox-portals/SKILL.md) · [Privacy](PRIVACY.md)**
 
-Find settings in a Firefox tab that you already use. Open a repository, click the clover icon and choose **Check tab and show settings**. When the extension finds one unambiguous settings control, it highlights it for five seconds. You decide whether to click.
+Find settings in a Firefox tab that you already use. Open a repository, click the clover icon and choose **Portals → Check tab and show settings**. When the extension finds one unambiguous settings control, it highlights it for five seconds. You decide whether to click.
 
 The popup works on its own in English and Polish. The optional Linux bridge lets a local assistant open a saved shortcut and report the last check. This project is separate from [Clover Firefox Government Services](https://github.com/jankiewiczdariusz1/clover-firefox-government-services). Neither extension needs the other.
+
+## Contact forms
+
+On a saved HTTPS site, open **Forms → Suggest fields**. Review the origin. Type into the preview or choose **Paste contact details** and **Match to preview**. Use one pair per line, for example `First name: Ada` and `City: Warsaw`. Select each desired field, choose **Fill selected** and review the result. You control submission. **Undo** clears unchanged entries in this document. The site can react to every edit immediately. Undo cannot recall data already saved by a site.
+
+Matching uses local English and Polish rules for labels, types and autocomplete. The preview expires after two minutes. Only empty visible contact inputs in same-origin top-level forms qualify. There are exclusions for passwords, verification, payment fields and consent controls. Check the mapping and never supply secrets.
+
+## Page assistance and local AI
+
+- **Portals → Check errors** offers model-free hints for recognised visible messages and invalid fields. **Ask local AI** uses your goal and generic control categories to highlight a unique match for eight seconds. You make every click.
+- **Language & AI → Read article** previews visible article or main text on a saved portal. **Local AI · PDF and voice** opens a review tab for typed or imported text. Choose a text PDF up to 8 MiB. Review up to 20 pages and 8,000 characters, remove secrets and choose **Run locally**. Scans require separate OCR. Compare model output to the source.
+- **Clover Voice** checks dictation availability and focuses the preview. On KDE with Clover Voice running, press **Ctrl+Alt+D** to start and again to finish. Keep the field focused. **Esc** cancels.
+- Install the Linux helpers below. The CLI switch can stay off. Use local Ollama with `qwen2.5:7b-instruct` already installed for AI, Poppler's `pdftotext` for PDFs and `gdbus` for Clover Voice status. No model download or cloud fallback is built into the extension.
 
 ## Translate a page or prepare an AI prompt
 
 - **Full page** · Click the Firefox translation icon or choose Translate page in Firefox's menu. Pick English → Polish or another available pair. Firefox handles translation locally and can download language files. The [optional Linux toolbar style](toolbar/README.md) makes the browser button more visible. Install it separately. The popup cannot click browser chrome. See [Mozilla's guide](https://support.mozilla.org/en-US/kb/website-translation).
 - **Language & AI** · Detect the language of a regular HTTPS tab on request. For AI, select a passage on a saved portal and press **Use selection**, or paste up to 3,000 characters yourself. Pick translation, summary, plain explanation, error diagnosis or next steps. Choose one of 16 reply languages. This choice controls the draft only. Firefox's own translation list is independent.
-- **Review first** · Edit the preview, remove personal or sensitive information and copy only if appropriate. The extension prepares a request, without running a model or contacting a provider. The clipboard and its history may retain copied content. The local assistant cannot read the draft. Opening a shortcut does not include text.
+- **Review first** · Edit the preview, remove personal or sensitive information and copy only if appropriate. Preview creates a draft without calling a model. The clipboard and its history may retain copied content. The CLI cannot read the draft. Opening a shortcut does not include text.
 
-[Download the toolbar](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/clover-translate-toolbar-1.1.0.zip) · [Extension ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/clover-firefox-portals-1.1.0.zip) · [Skill ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/firefox-portals-skill-1.1.0.zip)
+[Download the toolbar](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/clover-translate-toolbar-1.3.0.zip) · [Extension ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/clover-firefox-portals-1.3.0.zip) · [Skill ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/firefox-portals-skill-1.3.0.zip)
 
 ## Which sites work?
 
@@ -30,12 +43,12 @@ Ten public origins are preset. Other names are configurable shortcuts. All use t
 
 ## Installation
 
-**Version 1.1 is a development build.** The ZIP on GitHub is unsigned. Use [Firefox temporary installation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) for evaluation. It lasts until removal or browser restart. There is no signed store release yet. Keep signature checks enabled.
+**Version 1.3 is a development build.** The ZIP on GitHub is unsigned. Use [Firefox temporary installation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) for evaluation. It lasts until removal or browser restart. There is no signed store release yet. Keep signature checks enabled.
 
-1. Download `clover-firefox-portals-1.1.0.zip` and `SHA256SUMS` from the [release](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/tag/v1.1.0). On Linux run `sha256sum --ignore-missing -c SHA256SUMS` in the download folder. Review the sources if you plan to use this on an administrative site.
+1. Download `clover-firefox-portals-1.3.0.zip` and `SHA256SUMS` from the [release](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/tag/v1.3.0). On Linux run `sha256sum --ignore-missing -c SHA256SUMS` in the download folder. Review the sources if you plan to use this on an administrative site.
 2. In desktop Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`. Choose **Load Temporary Add-on** and select that ZIP. The separate GitHub *Source code* archive contains the full developer project.
 3. Open an ordinary HTTPS tab and find **Clover Firefox Portals** under Extensions. Select a shortcut or use **Options → My HTTPS portals**. Enter an origin such as `https://cloud.example.org` or `https://virtual.example.org:8006`. Do not enter a login path, account name or token.
-4. Visit the page you want to check. Click the extension and the check button. If several controls match, none is highlighted. The panel never fills a form or clicks a control on the website.
+4. Visit the page you want to check. Click the extension and the check button. If several controls match, none is highlighted. The settings check only highlights a control. Form entry requires a separate preview and selection.
 
 ### Linux bridge and Codex
 
@@ -105,3 +118,9 @@ The browser integration test uses a temporary profile, a loopback fixture and a 
 ## Adding a portal
 
 Try the custom slot first. To propose a built-in shortcut, provide a public HTTPS origin and a minimal synthetic example of the visible navigation. Update `extension/catalog.js`, `native-host/portals.py`, tests, docs and the skill together. Keep the output vocabulary small. See [reporting guidance](SECURITY.md). Licensed under [MPL 2.0](LICENSE).
+
+## Signing for self-distribution
+
+Maintainers can run `python3 -IB scripts/release.py` then `python3 -IB scripts/sign.py` with Mozilla web-ext on PATH. This checks package consistency and lints the extension. Only `--submit` requests [unlisted signing](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign). The owner must complete AMO onboarding and provide `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET` privately through the environment. Never commit keys. Only distribute the signed XPI after Mozilla approval and separate installation testing. The normal ZIP remains unsigned.
+
+The optional browser integration test also supports `CLOVER_TEST_LOCAL=1` with ReportLab, Poppler and the local model installed. It exercises a synthetic PDF through the review tab without using a microphone.

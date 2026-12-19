@@ -2,9 +2,36 @@
 
 **[English](README.md) · [Pobierz wydanie](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest) · [Umiejętność Codexa](skills/firefox-portals/SKILL.md)**
 
-Chcesz odnaleźć ustawienia repozytorium lub serwera w używanym już Firefoksie? Otwórz stronę, kliknij koniczynkę i wybierz **Sprawdź kartę i wskaż ustawienia**. Jeśli dodatek znajdzie jeden pasujący element, zaznaczy go na pięć sekund. Sam decydujesz o kliknięciu.
+Chcesz odnaleźć ustawienia repozytorium lub serwera w używanym już Firefoksie? Otwórz stronę, kliknij koniczynkę i wybierz **Portale → Sprawdź kartę i wskaż ustawienia**. Jeśli dodatek znajdzie jeden pasujący element, zaznaczy go na pięć sekund. Sam decydujesz o kliknięciu.
 
 Panel działa po polsku i angielsku. Możesz używać go bez terminala i bez Codexa. Oddzielny projekt [Clover Firefox Government Services](https://github.com/jankiewiczdariusz1/clover-firefox-government-services) nadal służy do obsługi polskich usług publicznych.
+
+## Formularze
+
+1. Otwórz zaufaną stronę HTTPS z listy portali. Własną domenę możesz dodać w **Opcje → Moje portale HTTPS**. Sprawdź adres w przeglądarce.
+2. Wybierz **Formularze → Zaproponuj pola**. Wpisz dane w podglądzie lub wybierz **Wklej dane kontaktowe**. Przykład do wypróbowania na stronie testowej
+
+```text
+Imię: Anna
+Nazwisko: Przykładowa
+E-mail: anna@example.org
+Miasto: Warszawa
+Kod pocztowy: 00-001
+```
+
+3. Wybierz **Dopasuj do podglądu**, popraw wartości i zaznacz tylko właściwe pola. Przyciskiem **Wpisz zaznaczone** przeniesiesz je na stronę. Sprawdź wynik. Samodzielnie zdecyduj o wysyłce.
+4. **Cofnij** czyści niezmienione wpisy dodatku w bieżącym dokumencie. Witryna może od razu zareagować na wpisanie lub wyczyszczenie pola. Cofnięcie nie wycofa zmian już zapisanych na serwerze.
+
+Dopasowanie odbywa się lokalnie według polskich i angielskich etykiet, typu pola i znacznika autouzupełniania. Działa na pustych, widocznych polach kontaktowych w głównym dokumencie, w formularzach tego samego pochodzenia. Brak zaznaczeń domyślnych. Dodatek pomija m.in. zgody, pliki, pola haseł i rozpoznane formularze płatności. Reguły nie rozpoznają każdego nietypowego pola. Nigdy nie wklejaj sekretów ani numerów dokumentów. Po dwóch minutach wykonaj nowy podgląd.
+
+## Pomoc na stronie i lokalna AI
+
+- **Portale → Sprawdź błędy** rozpoznaje wybrane komunikaty, m.in. 403, 404, 409, 429, błędy serwera i niepoprawne pola. Wskazówki powstają lokalnie bez modelu.
+- **Portale → Zapytaj lokalną AI** przyjmuje krótki cel, np. „Chcę zmienić język”. Model otrzymuje cel i kategorie jednoznacznych elementów. Wskazanie trwa osiem sekund. Przyciski obsługujesz sam.
+- **Język i AI → Wczytaj artykuł** pobiera widoczne akapity z sekcji artykułu lub głównej części zapisanego portalu. **Lokalna AI · PDF i głos** otwiera kartę pracy z tekstem. Możesz także przenieść tu fragment z pola tekstowego. PDF z warstwą tekstową może mieć do 8 MiB. Podgląd obejmuje do 20 stron i 8000 znaków. Skany wymagają osobnego OCR. Sprawdź zakres i usuń dane wrażliwe przed wybraniem **Uruchom lokalnie**. Porównaj odpowiedź ze źródłem.
+- **Clover Voice** sprawdza dostępność dyktowania i ustawia kursor w podglądzie. W działającym Clover Voice na KDE naciśnij **Ctrl+Alt+D**, podyktuj i powtórz skrót. **Esc** anuluje. Nie zmieniaj aktywnego pola podczas dyktowania.
+
+Do lokalnej AI, PDF i sprawdzania dostępności dyktowania zainstaluj programy pomocnicze według sekcji **Linux i Codex**. Przełącznik połączenia z Codexem może pozostać wyłączony. Potrzebne są odpowiednio działająca lokalna Ollama z modelem `qwen2.5:7b-instruct`, `pdftotext` z Popplera oraz Clover Voice i `gdbus`. Model przygotuj wcześniej. Dodatek nie pobiera modeli. Brak usługi kończy operację bez wysyłania treści do chmury.
 
 ## Tłumaczenie i pomoc AI
 
@@ -30,9 +57,9 @@ Pierwszych dziesięć serwisów mają gotowe adresy. Pozostałe pozycje to miejs
 
 ## Instalacja w Firefoksie
 
-Wersja 1.1 jest udostępniona do testów. Paczka nie ma podpisu Mozilli. [Instalacja tymczasowa](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) działa do wyłączenia dodatku lub ponownego uruchomienia Firefoksa.
+Wersja 1.3 jest udostępniona do testów. Paczka nie ma podpisu Mozilli. [Instalacja tymczasowa](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) działa do wyłączenia dodatku lub ponownego uruchomienia Firefoksa.
 
-1. Pobierz [ZIP dodatku](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/clover-firefox-portals-1.1.0.zip) i [sumę SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/SHA256SUMS). W Linuksie możesz wykonać `sha256sum --ignore-missing -c SHA256SUMS` w katalogu pobierania. Archiwum „Source code” zawiera cały projekt.
+1. Pobierz [ZIP dodatku](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/clover-firefox-portals-1.3.0.zip) i [sumę SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/SHA256SUMS). W Linuksie możesz wykonać `sha256sum --ignore-missing -c SHA256SUMS` w katalogu pobierania. Archiwum „Source code” zawiera cały projekt.
 2. W desktopowym Firefoksie 142 lub nowszym wpisz `about:debugging#/runtime/this-firefox`.
 3. Kliknij **Tymczasowo wczytaj dodatek** i wskaż pobrany ZIP. Pozostaw włączoną weryfikację podpisów.
 4. W zwykłej karcie otwórz menu rozszerzeń i wybierz **Clover Firefox Portals**. W sekcji **Opcje → Moje portale HTTPS** możesz wpisać np. `https://cloud.example.org` lub `https://virtual.example.org:8006`. Wpisz tylko protokół, host i ewentualny port. Adres zapisuje się lokalnie.
@@ -84,4 +111,8 @@ Pierwsze polecenie sprawdza gotowość. Drugie buduje ZIP i próbuje go wczytać
 - **Dodatek zniknął po restarcie**. Wczytaj ZIP ponownie. Stała dystrybucja będzie wymagała [podpisu Mozilli](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/).
 - **Odinstalowanie**. Wyłącz połączenie, usuń rozszerzenie z Firefoksa i wykonaj `python3 -IB native-host/install.py --remove` z tego samego wydania. Instalator pozostawia zmodyfikowane pliki i datowane kopie poprzednich wersji.
 
-Wersję 1.1 sprawdzono na syntetycznych stronach i w osobnym profilu Firefox ESR na lokalnej makiecie. Nie potwierdzono każdego serwisu na zalogowanym koncie. [Budowanie i testy](README.md#build-and-test) · [Licencja MPL 2.0](LICENSE)
+Wersję 1.3 sprawdzono na syntetycznych stronach i w osobnym profilu Firefox ESR na lokalnej makiecie. Nie potwierdzono każdego serwisu na zalogowanym koncie. [Budowanie i testy](README.md#build-and-test) · [Licencja MPL 2.0](LICENSE)
+
+## Podpis Mozilli
+
+Do stałej instalacji potrzebny jest podpisany plik XPI. Opiekun projektu może [sprawdzić pakiet i zgłosić go do podpisu poza katalogiem](README.md#signing-for-self-distribution) po założeniu konta AMO i akceptacji umowy. Zwykła paczka ZIP pozostaje wersją testową. Nie udostępniaj kluczy w repozytorium ani na czacie.

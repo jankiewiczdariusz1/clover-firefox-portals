@@ -92,7 +92,7 @@ def change_status(Gio, GLib, load, allow_enable):
     return managed()
 
 
-def operate(A, load):
+def operate(A, load, update=False):
     desktop = A.get_desktop(0)
     A.set_timeout(2500, 4000)
 
@@ -126,8 +126,16 @@ def operate(A, load):
             raise SystemExit("Firefox did not accept the action.")
 
     doc = single(wait_for(lambda: list(pages())), "Select one Firefox debugging tab.")
-    installed = lambda: any(n.get_name() == TITLE for n in walk(doc))
-    if installed():
+    def listed():
+        return [n.get_parent() for n in walk(doc) if n.get_name() == TITLE]
+
+    def matches(item, path):
+        names = {node.get_name() for node in walk(item)}
+        return (item.get_role_name() == "list item" and
+                "clover-firefox-portals@users.noreply.github.com" in names and
+                str(path) in names)
+
+    if listed() and not update:
         print("Already listed in Firefox.")
         return
     button = single((n for n in walk(doc) if n.get_role_name() == "button" and is_load(n.get_name())),
@@ -138,6 +146,13 @@ def operate(A, load):
     if list(pickers()):
         raise SystemExit("An existing file chooser is open.")
     archive = build.build()
+    if listed():
+        item = single(listed(), "Ambiguous extension.")
+        if matches(item, archive):
+            print("This archive is already listed.")
+            return
+        if not any(matches(item, old) for old in archive.parent.glob("clover-firefox-portals-*.zip")):
+            raise SystemExit("Cannot verify the previous temporary archive.")
     if doc.get_document_attribute_value("DocURL") != TARGET or not shown(doc):
         raise SystemExit("Firefox page changed.")
     press(button)
@@ -154,7 +169,7 @@ def operate(A, load):
         raise SystemExit("File name did not match. Stopping.")
     press(single((n for n in controls if n.get_role_name() == "button" and
                   n.get_name() in ("Otwórz", "Open")), "Open button not identified."))
-    wait_for(installed)
+    wait_for(lambda: any(matches(item, archive) for item in listed()))
     print("Clover Firefox Portals listed. Temporary installation only.")
 
 
@@ -162,12 +177,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--load", action="store_true", help="Build and temporarily load this project")
     parser.add_argument("--enable-temporarily", action="store_true", help="Allow session accessibility during installation")
+    parser.add_argument("--update", action="store_true", help="Replace a verified older temporary ZIP from this build directory")
     args = parser.parse_args()
     import gi
     gi.require_version("Atspi", "2.0")
     from gi.repository import Atspi, Gio, GLib
     with change_status(Gio, GLib, args.load, args.enable_temporarily):
-        operate(Atspi, args.load)
+        operate(Atspi, args.load, args.update)
 
 
 if __name__ == "__main__":

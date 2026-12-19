@@ -7,21 +7,44 @@
   <script defer src="catalog.js"></script>
   <script defer src="prompts.js"></script>
   <script defer src="popup.js"></script>
+  <script defer src="forms.js"></script>
+  <script defer src="tools.js"></script>
   <script defer src="assistant.js"></script>
 </head>
 <body>
   <header><img src="icon.svg" width="32" height="32" alt=""><h1>Clover <span>Portals</span></h1></header>
   <nav aria-label="Clover">
-    <button data-view="sites" aria-pressed="true" data-i="sites"></button>
+    <button data-view="forms" aria-pressed="true" data-i="forms"></button>
+    <button data-view="sites" aria-pressed="false" data-i="sites"></button>
     <button data-view="language" aria-pressed="false" data-i="language"></button>
     <button data-view="options" aria-pressed="false" data-i="options"></button>
   </nav>
   <main>
-    <section id="sites">
+    <section id="forms">
+      <div class="primary">
+        <button id="preview" data-i="preview"></button>
+        <p id="formStatus" role="status" data-i="formTip"></p>
+      </div>
+      <details id="contact" hidden>
+        <summary data-i="contact"></summary>
+        <label for="card" data-i="card"></label>
+        <textarea id="card" rows="4" maxlength="1600" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row"><button id="propose" data-i="propose"></button></div>
+      </details>
+      <div id="rows"></div>
+      <p data-i="risk"></p>
+      <div class="row"><button id="apply" data-i="apply" hidden></button><button id="undo" data-i="undo"></button></div>
+    </section>
+    <section id="sites" hidden>
       <div class="primary">
         <button id="scan" data-i="scan"></button>
         <p role="status" id="result" data-i="hint"></p>
       </div>
+      <h2 data-i="guideTitle"></h2>
+      <label for="goal" data-i="goal"></label>
+      <input id="goal" type="text" autocomplete="off" maxlength="160" spellcheck="false">
+      <div class="row"><button id="locate" data-i="locate"></button><button id="diagnose" data-i="diagnose"></button></div>
+      <p role="status" id="guideStatus" data-i="guideTip"></p>
       <h2 data-i="links"></h2>
       <div id="shortcuts"></div>
     </section>
@@ -30,6 +53,8 @@
         <button id="detect" data-i="detect"></button>
         <p id="detected" data-i="detected" role="status"></p>
       </div>
+      <div class="row"><button id="desk" data-i="desk"></button><button id="article" data-i="article"></button></div>
+      <p id="labTip" role="status" data-i="labTip"></p>
       <details>
         <summary data-i="native"></summary>
         <p data-i="pageHelp"></p>

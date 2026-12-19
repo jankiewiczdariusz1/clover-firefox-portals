@@ -109,3 +109,6 @@ browser.runtime.onMessage.addListener((req, sender) => {
   })();
 });
 browser.storage.local.get("bridge").then(({bridge}) => setBridge(bridge));
+
+// Single-use in-memory handoff to the local review tab.
+globalThis.cloverDrafts=new Map();
