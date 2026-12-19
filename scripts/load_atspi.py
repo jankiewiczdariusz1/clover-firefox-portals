@@ -15,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build
 
 TARGET = "about:debugging#/runtime/this-firefox"
-TITLE = "Clover Firefox Portals"
+TITLE = "Clover Portals"
+LEGACY_TITLE = "Clover Firefox Portals"
 
 
 def children(obj):
@@ -127,7 +128,7 @@ def operate(A, load, update=False):
 
     doc = single(wait_for(lambda: list(pages())), "Select one Firefox debugging tab.")
     def listed():
-        return [n.get_parent() for n in walk(doc) if n.get_name() == TITLE]
+        return [n.get_parent() for n in walk(doc) if n.get_name() in (TITLE, LEGACY_TITLE)]
 
     def matches(item, path):
         names = {node.get_name() for node in walk(item)}
@@ -170,7 +171,7 @@ def operate(A, load, update=False):
     press(single((n for n in controls if n.get_role_name() == "button" and
                   n.get_name() in ("Otwórz", "Open")), "Open button not identified."))
     wait_for(lambda: any(matches(item, archive) for item in listed()))
-    print("Clover Firefox Portals listed. Temporary installation only.")
+    print("Clover Portals listed. Temporary installation only.")
 
 
 def main():

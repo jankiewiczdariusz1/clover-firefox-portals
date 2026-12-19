@@ -1,9 +1,9 @@
 ---
 name: firefox-portals
-description: Help a Firefox user open a saved portal, check a user-selected tab or locate settings using Clover Firefox Portals on Linux. Also diagnose its Native Messaging connection and guide temporary installation on KDE when the regular browser connector cannot see Firefox.
+description: Help a Firefox user open a saved portal, check a user-selected tab or locate settings using Clover Portals on Linux. Also diagnose its Native Messaging connection and guide temporary installation on KDE when the regular browser connector cannot see Firefox.
 ---
 
-# Clover Firefox Portals
+# Clover Portals
 
 Use the desktop user's local `~/.local/bin/clover-portals` client. Check the target machine and graphical profile first. A sandbox that cannot reach the desktop socket cannot establish whether the bridge is offline. No need to read Firefox profile files, cookies, credentials or email.
 
@@ -24,6 +24,8 @@ For full-page translation use Firefox's translation icon or menu and select an a
 
 ## When disconnected
 
-Get the project from [Clover Firefox Portals](https://github.com/jankiewiczdariusz1/clover-firefox-portals). From its root run `python3 -IB native-host/install.py --check`. Install the host if requested, use the same desktop account, load the extension and turn on **Linux and Codex** in the popup. One profile per user can hold the socket. Never disable signing or TLS checks. Keep the existing Firefox profile and tabs.
+Get the project from [Clover Portals](https://github.com/jankiewiczdariusz1/clover-firefox-portals). From its root run `python3 -IB native-host/install.py --check`. Install the host if requested, use the same desktop account, load the extension and turn on **Linux and Codex** in the popup. One profile per user can hold the socket. Never disable signing or TLS checks. Keep the existing Firefox profile and tabs.
+
+For persistent desktop use, install the signed Clover Portals XPI from the [release](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest) in the intended Firefox profile. Check the version and enabled state in `about:addons`. Avoid loading a temporary copy over it. Updates are manual.
 
 For a temporary local build use `python3 -IB scripts/build.py` and load its ZIP through `about:debugging#/runtime/this-firefox`. On KDE, only if the user explicitly selects AT-SPI, ask them to keep that tab visible and run `/usr/bin/python3 -IB scripts/load_atspi.py --load` from the reviewed checkout. Add `--enable-temporarily` only with consent to enable desktop accessibility for this operation. If the dialog is ambiguous, stop and use the manual ZIP picker. The helper is limited to installing this extension. A restart removes it. See the [installation and troubleshooting guide](https://github.com/jankiewiczdariusz1/clover-firefox-portals#installation).

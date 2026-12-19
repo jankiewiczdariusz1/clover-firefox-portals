@@ -1,4 +1,4 @@
-# Clover Firefox Portals
+# Clover Portals
 
 **[Polski](README.pl.md) · [Download](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest) · [Codex skill](skills/firefox-portals/SKILL.md) · [Privacy](PRIVACY.md)**
 
@@ -25,7 +25,7 @@ Matching uses local English and Polish rules for labels, types and autocomplete.
 - **Language & AI** · Detect the language of a regular HTTPS tab on request. For AI, select a passage on a saved portal and press **Use selection**, or paste up to 3,000 characters yourself. Pick translation, summary, plain explanation, error diagnosis or next steps. Choose one of 16 reply languages. This choice controls the draft only. Firefox's own translation list is independent.
 - **Review first** · Edit the preview, remove personal or sensitive information and copy only if appropriate. Preview creates a draft without calling a model. The clipboard and its history may retain copied content. The CLI cannot read the draft. Opening a shortcut does not include text.
 
-[Download the toolbar](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/clover-translate-toolbar-1.3.0.zip) · [Extension ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/clover-firefox-portals-1.3.0.zip) · [Skill ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/firefox-portals-skill-1.3.0.zip)
+[Download the toolbar](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-translate-toolbar-1.3.1.zip) · [Signed extension for desktop Firefox](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-portals-1.3.1.xpi) · [Skill ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/firefox-portals-skill-1.3.1.zip)
 
 ## Which sites work?
 
@@ -43,12 +43,14 @@ Ten public origins are preset. Other names are configurable shortcuts. All use t
 
 ## Installation
 
-**Version 1.3 is a development build.** The ZIP on GitHub is unsigned. Use [Firefox temporary installation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) for evaluation. It lasts until removal or browser restart. There is no signed store release yet. Keep signature checks enabled.
+**Clover Portals 1.3.1 is signed by Mozilla** and distributed outside the public AMO directory. Requires Firefox 142 or newer on desktop.
 
-1. Download `clover-firefox-portals-1.3.0.zip` and `SHA256SUMS` from the [release](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/tag/v1.3.0). On Linux run `sha256sum --ignore-missing -c SHA256SUMS` in the download folder. Review the sources if you plan to use this on an administrative site.
-2. In desktop Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`. Choose **Load Temporary Add-on** and select that ZIP. The separate GitHub *Source code* archive contains the full developer project.
-3. Open an ordinary HTTPS tab and find **Clover Firefox Portals** under Extensions. Select a shortcut or use **Options → My HTTPS portals**. Enter an origin such as `https://cloud.example.org` or `https://virtual.example.org:8006`. Do not enter a login path, account name or token.
+1. Download the [signed XPI](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-portals-1.3.1.xpi) and [SHA256SUMS](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/SHA256SUMS). On Linux run `sha256sum --ignore-missing -c SHA256SUMS` in the download folder.
+2. Unload any temporary copy through `about:debugging#/runtime/this-firefox` or restart when convenient. Open the XPI in Firefox or choose `about:addons` → gear icon → **Install Add-on From File**. Review the permissions and choose **Add**. Keep signature checks enabled.
+3. Open an ordinary HTTPS tab and find **Clover Portals** under Extensions. Select a shortcut or use **Options → My HTTPS portals**. Enter an origin such as `https://cloud.example.org` or `https://virtual.example.org:8006`. Do not enter a login path, account name or token.
 4. Visit the page you want to check. Click the extension and the check button. If several controls match, none is highlighted. The settings check only highlights a control. Form entry requires a separate preview and selection.
+
+Install updates manually from [new releases](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest). The unsigned ZIP is for [temporary development installs](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/). The GitHub *Source code* archive includes the Linux helpers.
 
 ### Linux bridge and Codex
 
@@ -96,7 +98,7 @@ The first command checks readiness. The second builds this project and selects i
 | Unsupported page | Match scheme, host and port. Single sign-on may switch domains. Return to the trusted portal after authentication. |
 | No highlighted link | Settings may be hidden in a menu, in another language, in an iframe or shadow tree, or unavailable for your role. Open the menu and retry if it remains visible. |
 | Local host unavailable | Check the switch and install command with the same desktop user. Sandboxed Firefox distributions such as Snap and Flatpak can require additional Native Messaging setup. |
-| Missing after restart | Temporary installations expire. Reload the ZIP or use a future [Mozilla-signed build](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/). |
+| Missing after restart | Temporary installations expire. Install the signed XPI in your active profile. |
 
 Disable the switch before uninstalling. Run `python3 -IB native-host/install.py --remove` to remove matching host files. Remove the extension in Firefox. Backups of previous host files, if any, remain under the user's control.
 
@@ -121,6 +123,6 @@ Try the custom slot first. To propose a built-in shortcut, provide a public HTTP
 
 ## Signing for self-distribution
 
-Maintainers can run `python3 -IB scripts/release.py` then `python3 -IB scripts/sign.py` with Mozilla web-ext on PATH. This checks package consistency and lints the extension. Only `--submit` requests [unlisted signing](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign). The owner must complete AMO onboarding and provide `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET` privately through the environment. Never commit keys. Only distribute the signed XPI after Mozilla approval and separate installation testing. The normal ZIP remains unsigned.
+Maintainers can run `python3 -IB scripts/release.py` then `python3 -IB scripts/sign.py` with Mozilla web-ext on PATH. This checks package consistency and lints the extension. Only `--submit` requests [unlisted signing](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign). For CLI submission the owner must complete AMO onboarding and provide `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET` privately through the environment. Never commit keys. Only distribute the signed XPI after Mozilla approval and separate installation testing. Alternatively upload the ZIP via the AMO Developer Hub and select self-distribution. The normal ZIP remains unsigned. Save the approved file as `dist/clover-portals-VERSION.xpi` using the manifest version and run `python3 -IB scripts/release.py --include-signed`. This checks payload consistency and includes the XPI in the checksums. Firefox verifies the signature during installation.
 
 The optional browser integration test also supports `CLOVER_TEST_LOCAL=1` with ReportLab, Poppler and the local model installed. It exercises a synthetic PDF through the review tab without using a microphone.

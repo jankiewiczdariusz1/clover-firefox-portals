@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
-  "name": "Clover Firefox Portals",
-  "version": "1.3.0",
+  "name": "Clover Portals",
+  "version": "1.3.1",
   "description": "Review contact fields, find controls and read errors. Optional local AI, PDF and voice tools for Linux. English and Polish.",
   "permissions": [
     "activeTab",
@@ -16,7 +16,7 @@
     "persistent": true
   },
   "browser_action": {
-    "default_title": "Clover Firefox Portals",
+    "default_title": "Clover Portals",
     "default_popup": "popup.html",
     "default_icon": "icon.svg"
   },

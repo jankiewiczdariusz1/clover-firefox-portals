@@ -1,3 +1,9 @@
+# 1.3.1
+
+- Mozilla-signed desktop XPI for self-distribution. Install future updates manually.
+- Use Clover Portals as the extension name for Mozilla signing. The extension ID, stored settings and native host permissions remain unchanged.
+- Recognise the previous name during temporary upgrades.
+
 # 1.3.0
 
 - English and Polish contact preview, optional labelled contact card, per-field opt-in and undo (first trialled in 1.2.0).

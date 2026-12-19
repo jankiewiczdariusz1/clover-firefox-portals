@@ -1,4 +1,4 @@
-# Clover Firefox Portals
+# Clover Portals
 
 **[English](README.md) · [Pobierz wydanie](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest) · [Umiejętność Codexa](skills/firefox-portals/SKILL.md)**
 
@@ -57,13 +57,15 @@ Pierwszych dziesięć serwisów mają gotowe adresy. Pozostałe pozycje to miejs
 
 ## Instalacja w Firefoksie
 
-Wersja 1.3 jest udostępniona do testów. Paczka nie ma podpisu Mozilli. [Instalacja tymczasowa](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) działa do wyłączenia dodatku lub ponownego uruchomienia Firefoksa.
+**Clover Portals 1.3.1 ma podpis Mozilli** i jest dystrybuowany poza publicznym katalogiem AMO. Wersja desktopowa wymaga Firefoksa 142 lub nowszego.
 
-1. Pobierz [ZIP dodatku](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/clover-firefox-portals-1.3.0.zip) i [sumę SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.0/SHA256SUMS). W Linuksie możesz wykonać `sha256sum --ignore-missing -c SHA256SUMS` w katalogu pobierania. Archiwum „Source code” zawiera cały projekt.
-2. W desktopowym Firefoksie 142 lub nowszym wpisz `about:debugging#/runtime/this-firefox`.
-3. Kliknij **Tymczasowo wczytaj dodatek** i wskaż pobrany ZIP. Pozostaw włączoną weryfikację podpisów.
-4. W zwykłej karcie otwórz menu rozszerzeń i wybierz **Clover Firefox Portals**. W sekcji **Opcje → Moje portale HTTPS** możesz wpisać np. `https://cloud.example.org` lub `https://virtual.example.org:8006`. Wpisz tylko protokół, host i ewentualny port. Adres zapisuje się lokalnie.
+1. Pobierz [podpisany plik XPI](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-portals-1.3.1.xpi) i [sumy SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/SHA256SUMS). W Linuksie możesz wykonać `sha256sum --ignore-missing -c SHA256SUMS` w katalogu pobierania.
+2. Jeśli masz tymczasową kopię, zakończ jej działanie w `about:debugging#/runtime/this-firefox` lub przy najbliższym zwykłym restarcie Firefoksa. Zachowaj włączoną weryfikację podpisów.
+3. Otwórz pobrany XPI w Firefoksie. Możesz też wybrać `about:addons` → koło zębate → **Zainstaluj dodatek z pliku**. Sprawdź uprawnienia, wybierz **Dodaj** i potwierdź, że Clover Portals jest włączony.
+4. W zwykłej karcie otwórz menu rozszerzeń i wybierz **Clover Portals**. W sekcji **Opcje → Moje portale HTTPS** możesz wpisać np. `https://cloud.example.org` lub `https://virtual.example.org:8006`. Wpisz tylko protokół, host i ewentualny port. Adres zapisuje się lokalnie.
 5. Otwórz właściwą stronę i sprawdź kartę. W razie przekierowania do logowania wróć po weryfikacji do swojego portalu. Hasła i kody pozostają po Twojej stronie.
+
+Aktualizacje instaluj ręcznie z [kolejnych wydań](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest). Paczka ZIP służy wyłącznie do [testów tymczasowych](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/). Archiwum „Source code” zawiera projekt i pomocniki dla Linuksa.
 
 ## Linux i Codex
 
@@ -108,7 +110,7 @@ Pierwsze polecenie sprawdza gotowość. Drugie buduje ZIP i próbuje go wczytać
 
 - **Brak dopasowania**. Sprawdź protokół, domenę i port. Ukryte menu, ramki, nietypowe kontrolki, inny język lub kilka podobnych przycisków mogą uniemożliwić wskazanie ustawień.
 - **Brak połączenia z terminalem**. Sprawdź przełącznik i uprawnienia użytkownika. Wersje Flatpak i Snap mogą wymagać dodatkowej obsługi Native Messaging.
-- **Dodatek zniknął po restarcie**. Wczytaj ZIP ponownie. Stała dystrybucja będzie wymagała [podpisu Mozilli](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/).
+- **Dodatek zniknął po restarcie**. Sprawdź, czy w aktywnym profilu zainstalowano podpisany XPI. Instalacja testowa z ZIP wygasa po restarcie.
 - **Odinstalowanie**. Wyłącz połączenie, usuń rozszerzenie z Firefoksa i wykonaj `python3 -IB native-host/install.py --remove` z tego samego wydania. Instalator pozostawia zmodyfikowane pliki i datowane kopie poprzednich wersji.
 
 Wersję 1.3 sprawdzono na syntetycznych stronach i w osobnym profilu Firefox ESR na lokalnej makiecie. Nie potwierdzono każdego serwisu na zalogowanym koncie. [Budowanie i testy](README.md#build-and-test) · [Licencja MPL 2.0](LICENSE)
