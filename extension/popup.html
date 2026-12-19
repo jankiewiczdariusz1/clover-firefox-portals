@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Clover Firefox Portals</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header><img src="icon.svg" width="36" height="36" alt=""><h1>Clover <span>Portals</span></h1></header>
+  <main>
+    <section class="primary">
+      <button id="scan" data-i="scan"></button>
+      <p role="status" id="result" data-i="hint"></p>
+    </section>
+    <h2 data-i="links"></h2>
+    <div id="shortcuts"></div>
+    <details>
+      <summary data-i="add"></summary>
+      <form>
+        <label for="key" data-i="type"></label><select id="key"></select>
+        <label for="origin" data-i="url"></label>
+        <input id="origin" type="url" autocomplete="off" placeholder="https://portal.example.org" maxlength="300" required>
+        <div class="row"><button data-i="save"></button><button id="remove" type="button" data-i="remove"></button></div>
+        <p data-i="trust"></p>
+        <p role="status" id="saved"></p>
+      </form>
+    </details>
+    <details>
+      <summary data-i="local"></summary>
+      <p data-i="notice"></p>
+      <label class="row"><input type="checkbox" id="bridge"><span data-i="enable"></span></label>
+      <p id="online" role="status"></p>
+    </details>
+  </main>
+</body>
+</html>

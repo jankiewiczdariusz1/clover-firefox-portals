@@ -1,0 +1,97 @@
+# Clover Firefox Portals
+
+**[Polski](README.pl.md) · [Download](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest) · [Codex skill](skills/firefox-portals/SKILL.md) · [Privacy](PRIVACY.md)**
+
+Find settings in a Firefox tab that you already use. Open a repository, click the clover icon and choose **Check tab and show settings**. When the extension finds one unambiguous settings control, it highlights it for five seconds. You decide whether to click.
+
+The popup works on its own in English and Polish. The optional Linux bridge lets a local assistant open a saved shortcut and report the last check. This project is separate from [Clover Firefox Government Services](https://github.com/jankiewiczdariusz1/clover-firefox-government-services). Neither extension needs the other.
+
+## Which sites work?
+
+| Site | Setup | What to expect |
+|---|---|---|
+| GitHub, GitLab.com, Codeberg, Bitbucket Cloud | Built in | Open the home page and inspect a selected page on the exact origin. On a project page, look for a visible Settings link. |
+| Nextcloud, Grafana, Home Assistant | Save your HTTPS origin | Open that server. Recognise common form, navigation and dialog elements. |
+| Proxmox VE, router such as FunBox | Save the management origin with its port | Identify standard HTML controls. Stop if Firefox reports a certificate problem. |
+| Gitea, Forgejo, self-hosted GitLab | Use the Forge slot | Use the same checks on your own instance. |
+| Another trusted web app | One custom HTTPS slot | Try the generic check. No automatic discovery or sign-in. |
+
+Only the four public origins are preset. Other names are configurable shortcuts. All use the same DOM checks. There are no vendor APIs, account-specific workflows or automatic deletion actions. The extension cannot determine that you are signed in, that you have admin rights, or that a change succeeded.
+
+## Installation
+
+**Version 1.0 is a development build.** The ZIP on GitHub is unsigned. Use [Firefox temporary installation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) for evaluation. It lasts until removal or browser restart. There is no signed store release yet. Keep signature checks enabled.
+
+1. Download `clover-firefox-portals-1.0.0.zip` and `SHA256SUMS` from the [release](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/tag/v1.0.0). On Linux run `sha256sum -c SHA256SUMS` in the download folder. Review the sources if you plan to use this on an administrative site.
+2. In desktop Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`. Choose **Load Temporary Add-on** and select that ZIP. The separate GitHub *Source code* archive contains the full developer project.
+3. Open an ordinary HTTPS tab and find **Clover Firefox Portals** under Extensions. Select a shortcut or use **My HTTPS portals**. Enter an origin such as `https://cloud.example.org` or `https://virtual.example.org:8006`. Do not enter a login path, account name or token.
+4. Visit the page you want to check. Click the extension and the check button. If several controls match, none is highlighted. The panel never fills a form or clicks a control on the website.
+
+### Linux bridge and Codex
+
+These steps are optional. Use a standard Linux desktop Firefox installation, Python 3.10+ and a regular user with a private runtime directory. From a reviewed copy of this repository run
+
+```sh
+python3 -IB native-host/install.py
+python3 -IB native-host/install.py --check
+```
+
+Turn on **Linux and Codex** in the popup. Any process running under your Linux user can now request an allowed shortcut or read the latest coarse result. There is one bridge per user. Use it with one Firefox profile at a time.
+
+```sh
+~/.local/bin/clover-portals open github
+# In Firefox, visit the intended page and run the check from the popup.
+~/.local/bin/clover-portals status
+```
+
+An example result is `{"ok":true,"portal":"github","state":"navigation","highlighted":true}`. An `idle` response means no fresh check. The result expires after two minutes or earlier on tab changes, detected navigation or disabling the bridge. The command accepts only `status` and `open KEY`. Keys are `github`, `gitlab`, `codeberg`, `bitbucket`, `router`, `nextcloud`, `proxmox`, `forge`, `grafana`, `homeassistant` and `custom`.
+
+To add the [Codex skill](skills/firefox-portals/SKILL.md), copy its directory to your user skills folder. The following example skips an existing installation.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+test -e "$HOME/.agents/skills/firefox-portals" || cp -R skills/firefox-portals "$HOME/.agents/skills/"
+```
+
+Try `Use $firefox-portals to open GitHub and explain the latest check.` A browser-only user does not need Codex, a native host or a terminal.
+
+### Optional KDE accessibility helper
+
+If the usual browser integration cannot see Firefox, you can explicitly opt into AT-SPI assistance for loading the extension. It needs Python GI with Atspi 2.0, a KDE file chooser and an English or Polish desktop. Keep the **This Firefox** debugging tab open and visible. Run from a reviewed checkout
+
+```sh
+/usr/bin/python3 -IB scripts/load_atspi.py
+/usr/bin/python3 -IB scripts/load_atspi.py --load
+```
+
+The first command checks readiness. The second builds this project and selects its ZIP using the accessibility interface. If desktop accessibility is off, add `--enable-temporarily` to the second command only if you agree to enable it for this operation. The helper restores the previous flag on normal exit and handled failures. If interrupted forcibly, check the desktop setting. Close unrelated file pickers first. Use the manual ZIP path when the desktop, language or chooser differs. This helper never operates a portal.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Unsupported page | Match scheme, host and port. Single sign-on may switch domains. Return to the trusted portal after authentication. |
+| No highlighted link | Settings may be hidden in a menu, in another language, in an iframe or shadow tree, or unavailable for your role. Open the menu and retry if it remains visible. |
+| Local host unavailable | Check the switch and install command with the same desktop user. Sandboxed Firefox distributions such as Snap and Flatpak can require additional Native Messaging setup. |
+| Missing after restart | Temporary installations expire. Reload the ZIP or use a future [Mozilla-signed build](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/). |
+
+Disable the switch before uninstalling. Run `python3 -IB native-host/install.py --remove` to remove matching host files. Remove the extension in Firefox. Backups of previous host files, if any, remain under the user's control.
+
+## Build and test
+
+Use Python 3.10+, Node 22 and [web-ext](https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/). Run tests as a non-root Linux user.
+
+```sh
+python3 -IB scripts/build.py
+node tests/check.js
+python3 -IB tests/check.py
+npx --yes web-ext@10.9.0 lint --source-dir extension
+# Optional isolated Firefox test with an installed web-ext executable
+python3 -IB tests/firefox.py "$(command -v web-ext)" "$(command -v firefox-esr)"
+```
+
+The browser integration test uses a temporary profile, a loopback fixture and a test-only grant for that fixture. It checks the native connection and highlighting. It does not simulate the production toolbar gesture or certify any live portal, router or KDE configuration. The package uses an explicit file list and reproducible ZIP metadata.
+
+## Adding a portal
+
+Try the custom slot first. To propose a built-in shortcut, provide a public HTTPS origin and a minimal synthetic example of the visible navigation. Update `extension/catalog.js`, `native-host/portals.py`, tests, docs and the skill together. Keep the output vocabulary small. See [reporting guidance](SECURITY.md). Licensed under [MPL 2.0](LICENSE).

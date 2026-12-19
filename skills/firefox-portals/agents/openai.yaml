@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clover Firefox Portals"
+  short_description: "Obsługa portali w Firefoksie przez lokalny panel"
+  default_prompt: "Użyj $firefox-portals, aby sprawdzić stan wybranego portalu w Firefoksie."

@@ -1,0 +1,77 @@
+# Clover Firefox Portals
+
+**[English](README.md) · [Pobierz wydanie](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/latest) · [Umiejętność Codexa](skills/firefox-portals/SKILL.md)**
+
+Chcesz odnaleźć ustawienia repozytorium lub serwera w używanym już Firefoksie? Otwórz stronę, kliknij koniczynkę i wybierz **Sprawdź kartę i wskaż ustawienia**. Jeśli dodatek znajdzie jeden pasujący element, zaznaczy go na pięć sekund. Sam decydujesz o kliknięciu.
+
+Panel działa po polsku i angielsku. Możesz używać go bez terminala i bez Codexa. Oddzielny projekt [Clover Firefox Government Services](https://github.com/jankiewiczdariusz1/clover-firefox-government-services) nadal służy do obsługi polskich usług publicznych.
+
+## Gdzie można go używać?
+
+| Portal | Jak zacząć | Co można sprawdzić |
+|---|---|---|
+| GitHub, GitLab.com, Codeberg, Bitbucket Cloud | Wybierz gotowy skrót | Przejdź do projektu i poszukaj odnośnika do ustawień. |
+| Gitea, Forgejo, własny GitLab | Zapisz adres pod Gitea / Forgejo | Sprawdź widoczność nawigacji na swojej instancji. |
+| Nextcloud, Grafana, Home Assistant | Dodaj własny adres | Rozpoznaj pole logowania, kodu, menu lub otwarte okno. |
+| Proxmox VE i routery, np. FunBox | Dodaj HTTPS i odpowiedni port | Sprawdź standardowe elementy panelu. Jeśli Firefox zgłosi problem z certyfikatem, przerwij logowanie. |
+| Inna zaufana strona | Użyj pozycji HTTPS | Sprawdź, czy standardowe reguły rozpoznają elementy strony. |
+
+Cztery pierwsze serwisy mają gotowe adresy. Pozostałe pozycje to miejsca na Twoje skróty. Wszystkie korzystają z tych samych reguł rozpoznawania HTML. Dodatek nie sprawdza poprawności hasła, zalogowania, uprawnień administratora ani wyniku operacji. Nie klika na stronie i nie usuwa repozytoriów.
+
+## Instalacja w Firefoksie
+
+Wersja 1.0 jest udostępniona do testów. Paczka nie ma podpisu Mozilli. [Instalacja tymczasowa](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) działa do wyłączenia dodatku lub ponownego uruchomienia Firefoksa.
+
+1. Pobierz [ZIP dodatku](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.0.0/clover-firefox-portals-1.0.0.zip) i [sumę SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.0.0/SHA256SUMS). W Linuksie możesz wykonać `sha256sum -c SHA256SUMS` w katalogu pobierania. Archiwum „Source code” zawiera cały projekt.
+2. W desktopowym Firefoksie 142 lub nowszym wpisz `about:debugging#/runtime/this-firefox`.
+3. Kliknij **Tymczasowo wczytaj dodatek** i wskaż pobrany ZIP. Pozostaw włączoną weryfikację podpisów.
+4. W zwykłej karcie otwórz menu rozszerzeń i wybierz **Clover Firefox Portals**. W sekcji **Moje portale HTTPS** możesz wpisać np. `https://cloud.example.org` lub `https://virtual.example.org:8006`. Wpisz tylko protokół, host i ewentualny port. Adres zapisuje się lokalnie.
+5. Otwórz właściwą stronę i sprawdź kartę. W razie przekierowania do logowania wróć po weryfikacji do swojego portalu. Hasła i kody pozostają po Twojej stronie.
+
+## Linux i Codex
+
+Jeśli chcesz używać terminala lub Codexa, pobierz cały projekt. W jego katalogu uruchom jako użytkownik pulpitu z Pythonem 3.10 lub nowszym
+
+```sh
+python3 -IB native-host/install.py
+python3 -IB native-host/install.py --check
+```
+
+W dodatku włącz **Linux i Codex**. Wtedy inne programy działające na Twoim koncie systemowym mogą otworzyć zapisany skrót i odczytać ostatni wynik. Korzystaj z jednego profilu jednocześnie.
+
+```sh
+~/.local/bin/clover-portals open github
+# Teraz sprawdź wybraną kartę w panelu dodatku.
+~/.local/bin/clover-portals status
+```
+
+Wynik zawiera nazwę skrótu, rodzaj widocznego elementu i informację o podświetleniu. `idle` oznacza brak świeżego wyniku. Stan wygasa po maksymalnie dwóch minutach, a także po zmianie karty, wykrytej nawigacji lub wyłączeniu połączenia. [Opis prywatności](PRIVACY.md) wyjaśnia zakres uprawnień.
+
+Aby dodać umiejętność Codexa, skopiuj katalog `skills/firefox-portals` do katalogu umiejętności użytkownika. Poniższe polecenie zachowuje istniejącą instalację.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+test -e "$HOME/.agents/skills/firefox-portals" || cp -R skills/firefox-portals "$HOME/.agents/skills/"
+```
+
+Przykładowe polecenie dla Codexa brzmi „Użyj $firefox-portals, otwórz GitHub i wyjaśnij wynik sprawdzenia mojej karty”.
+
+## Gdy zwykły konektor nie widzi Firefoksa
+
+W KDE można skorzystać z opcjonalnego narzędzia AT-SPI do wczytania dodatku. Wymaga Pythona z GI i Atspi 2.0 oraz zgodnego okna wyboru pliku KDE po polsku lub angielsku. Pozostaw widoczną kartę `about:debugging#/runtime/this-firefox`. Z katalogu sprawdzonego projektu wykonaj
+
+```sh
+/usr/bin/python3 -IB scripts/load_atspi.py
+/usr/bin/python3 -IB scripts/load_atspi.py --load
+```
+
+Pierwsze polecenie sprawdza gotowość. Drugie buduje ZIP i próbuje go wczytać. Jeśli chcesz tymczasowo włączyć dostępność pulpitu, do drugiego polecenia dodaj `--enable-temporarily`. Narzędzie przywraca poprzedni stan po zwykłym zakończeniu i obsługiwanym błędzie. Po wymuszonym przerwaniu sprawdź ustawienia. W razie niezgodnego okna wskaż ZIP ręcznie. Narzędzie nie obsługuje formularzy serwisów.
+
+## Najczęstsze problemy
+
+- **Brak dopasowania**. Sprawdź protokół, domenę i port. Ukryte menu, ramki, nietypowe kontrolki, inny język lub kilka podobnych przycisków mogą uniemożliwić wskazanie ustawień.
+- **Brak połączenia z terminalem**. Sprawdź przełącznik i uprawnienia użytkownika. Wersje Flatpak i Snap mogą wymagać dodatkowej obsługi Native Messaging.
+- **Dodatek zniknął po restarcie**. Wczytaj ZIP ponownie. Stała dystrybucja będzie wymagała [podpisu Mozilli](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/).
+- **Odinstalowanie**. Wyłącz połączenie, usuń rozszerzenie z Firefoksa i wykonaj `python3 -IB native-host/install.py --remove` z tego samego wydania. Instalator pozostawia zmodyfikowane pliki i datowane kopie poprzednich wersji.
+
+Wersję 1.0 sprawdzono na syntetycznych stronach i w osobnym profilu Firefox ESR na lokalnej makiecie. Nie potwierdzono każdego serwisu na zalogowanym koncie. [Budowanie i testy](README.md#build-and-test) · [Licencja MPL 2.0](LICENSE)
