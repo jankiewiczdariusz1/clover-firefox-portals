@@ -6,26 +6,36 @@ Chcesz odnaleźć ustawienia repozytorium lub serwera w używanym już Firefoksi
 
 Panel działa po polsku i angielsku. Możesz używać go bez terminala i bez Codexa. Oddzielny projekt [Clover Firefox Government Services](https://github.com/jankiewiczdariusz1/clover-firefox-government-services) nadal służy do obsługi polskich usług publicznych.
 
+## Tłumaczenie i pomoc AI
+
+**Cała strona.** Wybierz ikonę tłumaczenia lub polecenie tłumaczenia w menu Firefoksa. Ustaw angielski → polski lub inną dostępną parę. Firefox tłumaczy lokalnie i może pobrać pliki językowe. Osobny [pakiet przycisku na pasek adresu](toolbar/README.md#po-polsku) ułatwia znalezienie tej funkcji. Panel rozszerzenia nie klika w elementy interfejsu przeglądarki. [Instrukcja Mozilli](https://support.mozilla.org/pl/kb/website-translation).
+
+**Język i AI.** Rozpoznawanie języka działa na żądanie na zwykłych stronach HTTPS. Na zapisanym portalu zaznacz fragment i wybierz **Wczytaj zaznaczenie** albo wklej ręcznie do 3000 znaków. Wybierz tłumaczenie, streszczenie, wyjaśnienie, analizę błędu lub plan działania. Ustaw język odpowiedzi. Lista 16 języków dotyczy polecenia dla AI. Dostępne pary tłumaczenia strony wybiera się w samym Firefoksie.
+
+**Podgląd.** Przeczytaj szkic i usuń dane osobiste lub poufne przed skopiowaniem. Polecenie nie trafia automatycznie do modelu, terminala ani otwieranego portalu. Schowek może zachować historię. Panel nie odczytuje zaznaczenia z formularzy, edytorów ani ramek. Niektóre aplikacje mogą wymagać ręcznego wklejenia tekstu.
+
 ## Gdzie można go używać?
 
 | Portal | Jak zacząć | Co można sprawdzić |
 |---|---|---|
 | GitHub, GitLab.com, Codeberg, Bitbucket Cloud | Wybierz gotowy skrót | Przejdź do projektu i poszukaj odnośnika do ustawień. |
+| ChatGPT, Claude, Gemini, Hugging Face, MDN, Stack Overflow | Wybierz gotowy skrót | Otwórz serwis bez przekazywania mu danych z innej strony. |
+| WordPress, hosting, NAS, CRM | Dodaj adres własnej instalacji | Otwórz serwer i sprawdź obecność typowych elementów menu. |
 | Gitea, Forgejo, własny GitLab | Zapisz adres pod Gitea / Forgejo | Sprawdź widoczność nawigacji na swojej instancji. |
 | Nextcloud, Grafana, Home Assistant | Dodaj własny adres | Rozpoznaj pole logowania, kodu, menu lub otwarte okno. |
 | Proxmox VE i routery, np. FunBox | Dodaj HTTPS i odpowiedni port | Sprawdź standardowe elementy panelu. Jeśli Firefox zgłosi problem z certyfikatem, przerwij logowanie. |
 | Inna zaufana strona | Użyj pozycji HTTPS | Sprawdź, czy standardowe reguły rozpoznają elementy strony. |
 
-Cztery pierwsze serwisy mają gotowe adresy. Pozostałe pozycje to miejsca na Twoje skróty. Wszystkie korzystają z tych samych reguł rozpoznawania HTML. Dodatek nie sprawdza poprawności hasła, zalogowania, uprawnień administratora ani wyniku operacji. Nie klika na stronie i nie usuwa repozytoriów.
+Pierwszych dziesięć serwisów mają gotowe adresy. Pozostałe pozycje to miejsca na Twoje skróty. Wszystkie korzystają z tych samych reguł rozpoznawania HTML. Dodatek nie sprawdza poprawności hasła, zalogowania, uprawnień administratora ani wyniku operacji. Nie klika na stronie i nie usuwa repozytoriów.
 
 ## Instalacja w Firefoksie
 
-Wersja 1.0 jest udostępniona do testów. Paczka nie ma podpisu Mozilli. [Instalacja tymczasowa](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) działa do wyłączenia dodatku lub ponownego uruchomienia Firefoksa.
+Wersja 1.1 jest udostępniona do testów. Paczka nie ma podpisu Mozilli. [Instalacja tymczasowa](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) działa do wyłączenia dodatku lub ponownego uruchomienia Firefoksa.
 
-1. Pobierz [ZIP dodatku](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.0.0/clover-firefox-portals-1.0.0.zip) i [sumę SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.0.0/SHA256SUMS). W Linuksie możesz wykonać `sha256sum -c SHA256SUMS` w katalogu pobierania. Archiwum „Source code” zawiera cały projekt.
+1. Pobierz [ZIP dodatku](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/clover-firefox-portals-1.1.0.zip) i [sumę SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/SHA256SUMS). W Linuksie możesz wykonać `sha256sum --ignore-missing -c SHA256SUMS` w katalogu pobierania. Archiwum „Source code” zawiera cały projekt.
 2. W desktopowym Firefoksie 142 lub nowszym wpisz `about:debugging#/runtime/this-firefox`.
 3. Kliknij **Tymczasowo wczytaj dodatek** i wskaż pobrany ZIP. Pozostaw włączoną weryfikację podpisów.
-4. W zwykłej karcie otwórz menu rozszerzeń i wybierz **Clover Firefox Portals**. W sekcji **Moje portale HTTPS** możesz wpisać np. `https://cloud.example.org` lub `https://virtual.example.org:8006`. Wpisz tylko protokół, host i ewentualny port. Adres zapisuje się lokalnie.
+4. W zwykłej karcie otwórz menu rozszerzeń i wybierz **Clover Firefox Portals**. W sekcji **Opcje → Moje portale HTTPS** możesz wpisać np. `https://cloud.example.org` lub `https://virtual.example.org:8006`. Wpisz tylko protokół, host i ewentualny port. Adres zapisuje się lokalnie.
 5. Otwórz właściwą stronę i sprawdź kartę. W razie przekierowania do logowania wróć po weryfikacji do swojego portalu. Hasła i kody pozostają po Twojej stronie.
 
 ## Linux i Codex
@@ -37,7 +47,7 @@ python3 -IB native-host/install.py
 python3 -IB native-host/install.py --check
 ```
 
-W dodatku włącz **Linux i Codex**. Wtedy inne programy działające na Twoim koncie systemowym mogą otworzyć zapisany skrót i odczytać ostatni wynik. Korzystaj z jednego profilu jednocześnie.
+W dodatku włącz **Opcje → Linux i Codex**. Wtedy inne programy działające na Twoim koncie systemowym mogą otworzyć zapisany skrót i odczytać ostatni wynik. Korzystaj z jednego profilu jednocześnie.
 
 ```sh
 ~/.local/bin/clover-portals open github
@@ -74,4 +84,4 @@ Pierwsze polecenie sprawdza gotowość. Drugie buduje ZIP i próbuje go wczytać
 - **Dodatek zniknął po restarcie**. Wczytaj ZIP ponownie. Stała dystrybucja będzie wymagała [podpisu Mozilli](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/).
 - **Odinstalowanie**. Wyłącz połączenie, usuń rozszerzenie z Firefoksa i wykonaj `python3 -IB native-host/install.py --remove` z tego samego wydania. Instalator pozostawia zmodyfikowane pliki i datowane kopie poprzednich wersji.
 
-Wersję 1.0 sprawdzono na syntetycznych stronach i w osobnym profilu Firefox ESR na lokalnej makiecie. Nie potwierdzono każdego serwisu na zalogowanym koncie. [Budowanie i testy](README.md#build-and-test) · [Licencja MPL 2.0](LICENSE)
+Wersję 1.1 sprawdzono na syntetycznych stronach i w osobnym profilu Firefox ESR na lokalnej makiecie. Nie potwierdzono każdego serwisu na zalogowanym koncie. [Budowanie i testy](README.md#build-and-test) · [Licencja MPL 2.0](LICENSE)

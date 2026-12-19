@@ -27,7 +27,6 @@ const t = key => copy[key][pl ? 1 : 0];
 const el = id => document.getElementById(id);
 const send = (action, options={}) => browser.runtime.sendMessage({action,...options});
 document.documentElement.lang = pl ? "pl" : "en";
-for (const node of document.querySelectorAll("[data-i]")) node.textContent=t(node.dataset.i);
 const config = {};
 function render() {
   const box = el("shortcuts");

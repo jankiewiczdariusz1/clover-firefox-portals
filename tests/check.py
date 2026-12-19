@@ -67,3 +67,37 @@ with tempfile.TemporaryDirectory() as d:
     sp.run(installer+["--remove"],env=env,check=True)
     assert not native.exists() and not client.exists()
 print("OK · package, AT-SPI guards, temporary install, native protocol and removal")
+
+sys.path.insert(0,str(root/"toolbar"))
+import install as toolbar
+with tempfile.TemporaryDirectory() as tmp:
+    profile = Path(tmp)
+    (profile/"prefs.js").write_text("")
+    css = profile/"chrome"/"userChrome.css"
+    css.parent.mkdir()
+    original = b'/* my unrelated rule */\n#app { color: red; }'
+    css.write_bytes(original)
+    user = profile/"user.js"
+    user.write_bytes(b'// unrelated preference\n')
+    toolbar.install(profile, check=True)
+    assert css.read_bytes() == original
+    toolbar.install(profile)
+    changed = css.read_bytes()
+    assert changed.startswith(original) and toolbar.PREF in user.read_bytes()
+    toolbar.install(profile)
+    assert changed == css.read_bytes()
+    toolbar.install(profile, remove=True)
+    assert css.read_bytes() == original and user.read_bytes() == b'// unrelated preference\n'
+    user.write_bytes(b'user_pref("' + toolbar.PREF + b'", false);')
+    try:
+        toolbar.install(profile)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Overrode explicit preference")
+    assert css.read_bytes() == original
+    print("OK · toolbar backup, idempotency, removal, preservation of unrelated rules")
+    user.write_bytes(b'user_pref("' + toolbar.PREF + b'", true);')
+    toolbar.install(profile, label="pl")
+    assert b":lang(pl)" not in css.read_bytes() and "Tłumacz" in css.read_text()
+    assert toolbar.START not in user.read_bytes()

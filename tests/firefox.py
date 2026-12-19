@@ -26,7 +26,11 @@ class Site(http.server.BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
         self.end_headers()
-        self.wfile.write(b'<nav><a href="/settings">Settings</a></nav>')
+        self.wfile.write(b'<html lang="en"><nav><a href="/settings">Settings</a></nav>'
+                         b'<p id="sample">This is an example of a short passage taken from a page.</p>'
+                         b'<form><p id="private">Never include this</p></form>'
+                         + b'<p>This paragraph is written in English and covers the way to translate a website.</p>'*20
+                         + b'</html>')
 
 
 def run(home, server):
@@ -53,12 +57,58 @@ def run(home, server):
                     .replace('u.protocol !== "https:"', 'u.protocol !== "http:"'))
     file = ext / "probe.js"
     file.write_text(file.read_text().replace('u.protocol !== "https:"', 'u.protocol !== "http:"'))
+    shutil.copyfile(ROOT/"toolbar"/"translate.css",ext/"translate.css")
+    file = ext / "assistant.js"
+    file.write_text(file.read_text().replace('startsWith("https://")', 'startsWith("http://127.0.0.1:")'))
     file = ext / "background.js"
     file.write_text(file.read_text().replace("setBridge(bridge)", "setBridge(true)") + """
 browser.tabs.onUpdated.addListener(async (id, info) => {
   if (info.status !== 'complete') return;
   const tab = await browser.tabs.get(id);
-  if (tab.url && tab.url.startsWith('http://127.0.0.1:')) await inspect();
+  if (!tab.url?.startsWith('http://127.0.0.1:')) return;
+  const frame = document.createElement('iframe');
+  frame.src = browser.runtime.getURL("popup.html");
+  document.body.append(frame);
+  await new Promise(resolve=>frame.onload=resolve);
+  const win = frame.contentWindow;
+  const el = key => win.document.getElementById(key);
+  const select = key => browser.tabs.executeScript(id, {code:
+    'window.getSelection().selectAllChildren(document.getElementById("' + key + '")); true;'});
+  win.document.querySelector('[data-view="language"]').click();
+  if (el("language").hidden || el("target").options.length !== 16) return;
+  await el("detect").onclick();
+  if (!el("detected").textContent.includes("(en)")) return;
+  await select("private");
+  await el("pick").onclick();
+  if (el("source").value) return;
+  await select("sample");
+  await el("pick").onclick();
+  if (!el("source").value.startsWith("This is an example")) return;
+  el("target").value="pl";
+  el("make").click();
+  if (!el("draft").value.includes("This is an example") || el("review").hidden) return;
+  el("clear").click();
+  if (el("source").value || el("draft").value) return;
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = browser.runtime.getURL("translate.css");
+  document.head.append(style);
+  await new Promise(resolve=>style.onload=resolve);
+  const bar = document.createElement('div');
+  bar.id = "urlbar";
+  bar.lang = "pl";
+  const control = document.createElement('span');
+  control.id = "translations-button";
+  bar.append(control);
+  document.body.append(bar);
+  const colour=()=>getComputedStyle(control).backgroundColor;
+  if (colour() !== 'rgb(0, 86, 179)') return;
+  if (!getComputedStyle(control).getPropertyValue('--clover-translate').includes('Tłumacz')) return;
+  control.setAttribute("translationsactive","true");
+  if (colour() !== 'rgb(0, 100, 73)') return;
+  bar.setAttribute('usertyping','true');
+  if (getComputedStyle(control).display !== 'none') return;
+  await inspect();
 });
 """)
     with tempfile.TemporaryFile() as logs:
@@ -82,7 +132,7 @@ browser.tabs.onUpdated.addListener(async (id, info) => {
                     break
             assert result == {"ok": True, "state": "navigation",
                               "portal": "github", "highlighted": True}, result
-            print("Firefox fixture OK", result)
+            print("Firefox fixture and popup OK", result)
         finally:
             if proc.poll() is None:
                 os.killpg(proc.pid, signal.SIGINT)

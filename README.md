@@ -6,25 +6,35 @@ Find settings in a Firefox tab that you already use. Open a repository, click th
 
 The popup works on its own in English and Polish. The optional Linux bridge lets a local assistant open a saved shortcut and report the last check. This project is separate from [Clover Firefox Government Services](https://github.com/jankiewiczdariusz1/clover-firefox-government-services). Neither extension needs the other.
 
+## Translate a page or prepare an AI prompt
+
+- **Full page** · Click the Firefox translation icon or choose Translate page in Firefox's menu. Pick English → Polish or another available pair. Firefox handles translation locally and can download language files. The [optional Linux toolbar style](toolbar/README.md) makes the browser button more visible. Install it separately. The popup cannot click browser chrome. See [Mozilla's guide](https://support.mozilla.org/en-US/kb/website-translation).
+- **Language & AI** · Detect the language of a regular HTTPS tab on request. For AI, select a passage on a saved portal and press **Use selection**, or paste up to 3,000 characters yourself. Pick translation, summary, plain explanation, error diagnosis or next steps. Choose one of 16 reply languages. This choice controls the draft only. Firefox's own translation list is independent.
+- **Review first** · Edit the preview, remove personal or sensitive information and copy only if appropriate. The extension prepares a request, without running a model or contacting a provider. The clipboard and its history may retain copied content. The local assistant cannot read the draft. Opening a shortcut does not include text.
+
+[Download the toolbar](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/clover-translate-toolbar-1.1.0.zip) · [Extension ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/clover-firefox-portals-1.1.0.zip) · [Skill ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.1.0/firefox-portals-skill-1.1.0.zip)
+
 ## Which sites work?
 
 | Site | Setup | What to expect |
 |---|---|---|
 | GitHub, GitLab.com, Codeberg, Bitbucket Cloud | Built in | Open the home page and inspect a selected page on the exact origin. On a project page, look for a visible Settings link. |
+| ChatGPT, Claude, Gemini, Hugging Face, MDN, Stack Overflow | Built in | Open home pages. No prompt, code or URL is transferred between sites. |
+| WordPress, hosting, NAS and CRM | Add a trusted HTTPS origin | Open a saved administration site. Menu visibility depends on the product. |
 | Nextcloud, Grafana, Home Assistant | Save your HTTPS origin | Open that server. Recognise common form, navigation and dialog elements. |
 | Proxmox VE, router such as FunBox | Save the management origin with its port | Identify standard HTML controls. Stop if Firefox reports a certificate problem. |
 | Gitea, Forgejo, self-hosted GitLab | Use the Forge slot | Use the same checks on your own instance. |
 | Another trusted web app | One custom HTTPS slot | Try the generic check. No automatic discovery or sign-in. |
 
-Only the four public origins are preset. Other names are configurable shortcuts. All use the same DOM checks. There are no vendor APIs, account-specific workflows or automatic deletion actions. The extension cannot determine that you are signed in, that you have admin rights, or that a change succeeded.
+Ten public origins are preset. Other names are configurable shortcuts. All use the same DOM checks. There are no vendor APIs, account-specific workflows or automatic deletion actions. The extension cannot determine that you are signed in, that you have admin rights, or that a change succeeded.
 
 ## Installation
 
-**Version 1.0 is a development build.** The ZIP on GitHub is unsigned. Use [Firefox temporary installation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) for evaluation. It lasts until removal or browser restart. There is no signed store release yet. Keep signature checks enabled.
+**Version 1.1 is a development build.** The ZIP on GitHub is unsigned. Use [Firefox temporary installation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) for evaluation. It lasts until removal or browser restart. There is no signed store release yet. Keep signature checks enabled.
 
-1. Download `clover-firefox-portals-1.0.0.zip` and `SHA256SUMS` from the [release](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/tag/v1.0.0). On Linux run `sha256sum -c SHA256SUMS` in the download folder. Review the sources if you plan to use this on an administrative site.
+1. Download `clover-firefox-portals-1.1.0.zip` and `SHA256SUMS` from the [release](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/tag/v1.1.0). On Linux run `sha256sum --ignore-missing -c SHA256SUMS` in the download folder. Review the sources if you plan to use this on an administrative site.
 2. In desktop Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`. Choose **Load Temporary Add-on** and select that ZIP. The separate GitHub *Source code* archive contains the full developer project.
-3. Open an ordinary HTTPS tab and find **Clover Firefox Portals** under Extensions. Select a shortcut or use **My HTTPS portals**. Enter an origin such as `https://cloud.example.org` or `https://virtual.example.org:8006`. Do not enter a login path, account name or token.
+3. Open an ordinary HTTPS tab and find **Clover Firefox Portals** under Extensions. Select a shortcut or use **Options → My HTTPS portals**. Enter an origin such as `https://cloud.example.org` or `https://virtual.example.org:8006`. Do not enter a login path, account name or token.
 4. Visit the page you want to check. Click the extension and the check button. If several controls match, none is highlighted. The panel never fills a form or clicks a control on the website.
 
 ### Linux bridge and Codex
@@ -36,7 +46,7 @@ python3 -IB native-host/install.py
 python3 -IB native-host/install.py --check
 ```
 
-Turn on **Linux and Codex** in the popup. Any process running under your Linux user can now request an allowed shortcut or read the latest coarse result. There is one bridge per user. Use it with one Firefox profile at a time.
+Turn on **Options → Linux and Codex** in the popup. Any process running under your Linux user can now request an allowed shortcut or read the latest coarse result. There is one bridge per user. Use it with one Firefox profile at a time.
 
 ```sh
 ~/.local/bin/clover-portals open github
@@ -44,7 +54,7 @@ Turn on **Linux and Codex** in the popup. Any process running under your Linux u
 ~/.local/bin/clover-portals status
 ```
 
-An example result is `{"ok":true,"portal":"github","state":"navigation","highlighted":true}`. An `idle` response means no fresh check. The result expires after two minutes or earlier on tab changes, detected navigation or disabling the bridge. The command accepts only `status` and `open KEY`. Keys are `github`, `gitlab`, `codeberg`, `bitbucket`, `router`, `nextcloud`, `proxmox`, `forge`, `grafana`, `homeassistant` and `custom`.
+An example result is `{"ok":true,"portal":"github","state":"navigation","highlighted":true}`. An `idle` response means no fresh check. The result expires after two minutes or earlier on tab changes, detected navigation or disabling the bridge. The command accepts only `status` and `open KEY`. Keys are `chatgpt`, `claude`, `gemini`, `huggingface`, `mdn`, `stackoverflow`, `wordpress`, `hosting`, `nas`, `crm`, `github`, `gitlab`, `codeberg`, `bitbucket`, `router`, `nextcloud`, `proxmox`, `forge`, `grafana`, `homeassistant` and `custom`.
 
 To add the [Codex skill](skills/firefox-portals/SKILL.md), copy its directory to your user skills folder. The following example skips an existing installation.
 
@@ -90,7 +100,7 @@ npx --yes web-ext@10.9.0 lint --source-dir extension
 python3 -IB tests/firefox.py "$(command -v web-ext)" "$(command -v firefox-esr)"
 ```
 
-The browser integration test uses a temporary profile, a loopback fixture and a test-only grant for that fixture. It checks the native connection and highlighting. It does not simulate the production toolbar gesture or certify any live portal, router or KDE configuration. The package uses an explicit file list and reproducible ZIP metadata.
+The browser integration test uses a temporary profile, a loopback fixture and a test-only grant for that fixture. It checks the native connection, language detection, popup draft, excluded form text, highlighting and a mock toolbar. Run `python3 -IB scripts/release.py` to package all three release ZIPs. It does not simulate the production toolbar gesture or certify any live portal, router or KDE configuration. The package uses an explicit file list and reproducible ZIP metadata.
 
 ## Adding a portal
 

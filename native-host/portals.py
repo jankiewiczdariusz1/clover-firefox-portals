@@ -13,7 +13,9 @@ import sys
 EXTENSION = "clover-firefox-portals@users.noreply.github.com"
 HOST = "pl.clover.firefox_portals"
 PORTALS = ("github", "gitlab", "codeberg", "bitbucket", "router", "nextcloud",
-           "proxmox", "forge", "grafana", "homeassistant", "custom")
+           "proxmox", "forge", "grafana", "homeassistant", "custom",
+           "chatgpt", "claude", "gemini", "huggingface", "mdn", "stackoverflow",
+           "wordpress", "hosting", "nas", "crm")
 STATES = ("page", "login", "verification", "navigation", "dialog", "settings")
 LIMIT = 4096
 

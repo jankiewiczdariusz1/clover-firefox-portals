@@ -18,6 +18,7 @@ jobs:
           for f in extension/*.js; do node --check "$f"; done
           node tests/check.js
           python3 -IB tests/check.py
+          python3 -IB scripts/release.py
           (cd dist && sha256sum --check SHA256SUMS)
       - name: Mozilla lint
         run: npx --yes web-ext@10.9.0 lint --source-dir extension --no-input

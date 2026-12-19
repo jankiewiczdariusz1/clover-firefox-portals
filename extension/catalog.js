@@ -5,10 +5,19 @@ globalThis.Portals = (() => {
     github: "https://github.com",
     gitlab: "https://gitlab.com",
     codeberg: "https://codeberg.org",
-    bitbucket: "https://bitbucket.org"
+    bitbucket: "https://bitbucket.org",
+    chatgpt: "https://chatgpt.com",
+    claude: "https://claude.ai",
+    gemini: "https://gemini.google.com",
+    huggingface: "https://huggingface.co",
+    mdn: "https://developer.mozilla.org",
+    stackoverflow: "https://stackoverflow.com"
   });
   const labels = Object.freeze({
     github: "GitHub", gitlab: "GitLab", codeberg: "Codeberg", bitbucket: "Bitbucket",
+    chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini", huggingface: "Hugging Face",
+    mdn: "MDN", stackoverflow: "Stack Overflow",
+    wordpress: "WordPress", hosting: "cPanel / Plesk", nas: "NAS", crm: "CRM / ERP",
     router: "Router", nextcloud: "Nextcloud", proxmox: "Proxmox VE",
     forge: "Gitea / Forgejo", grafana: "Grafana", homeassistant: "Home Assistant",
     custom: "HTTPS"

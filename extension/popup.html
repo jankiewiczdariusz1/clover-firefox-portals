@@ -5,19 +5,53 @@
   <title>Clover Firefox Portals</title>
   <link rel="stylesheet" href="popup.css">
   <script defer src="catalog.js"></script>
+  <script defer src="prompts.js"></script>
   <script defer src="popup.js"></script>
+  <script defer src="assistant.js"></script>
 </head>
 <body>
-  <header><img src="icon.svg" width="36" height="36" alt=""><h1>Clover <span>Portals</span></h1></header>
+  <header><img src="icon.svg" width="32" height="32" alt=""><h1>Clover <span>Portals</span></h1></header>
+  <nav aria-label="Clover">
+    <button data-view="sites" aria-pressed="true" data-i="sites"></button>
+    <button data-view="language" aria-pressed="false" data-i="language"></button>
+    <button data-view="options" aria-pressed="false" data-i="options"></button>
+  </nav>
   <main>
-    <section class="primary">
-      <button id="scan" data-i="scan"></button>
-      <p role="status" id="result" data-i="hint"></p>
+    <section id="sites">
+      <div class="primary">
+        <button id="scan" data-i="scan"></button>
+        <p role="status" id="result" data-i="hint"></p>
+      </div>
+      <h2 data-i="links"></h2>
+      <div id="shortcuts"></div>
     </section>
-    <h2 data-i="links"></h2>
-    <div id="shortcuts"></div>
-    <details>
-      <summary data-i="add"></summary>
+    <section id="language" hidden>
+      <div class="primary">
+        <button id="detect" data-i="detect"></button>
+        <p id="detected" data-i="detected" role="status"></p>
+      </div>
+      <details>
+        <summary data-i="native"></summary>
+        <p data-i="pageHelp"></p>
+        <p data-i="selectionHelp"></p>
+      </details>
+      <h2 data-i="assistant"></h2>
+      <div class="pair">
+        <div><label for="intent" data-i="intent"></label><select id="intent"></select></div>
+        <div><label for="target" data-i="target"></label><select id="target"></select></div>
+      </div>
+      <label for="source" data-i="source"></label>
+      <textarea id="source" rows="3" maxlength="3000" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row"><button id="pick" data-i="pick"></button><button id="make" data-i="make"></button></div>
+      <div id="review" hidden>
+        <label for="draft" data-i="draft"></label>
+        <textarea id="draft" rows="6" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row"><button id="clear" data-i="clear"></button><button id="copy" data-i="copy"></button></div>
+      </div>
+      <p role="status" id="feedback" data-i="privacy"></p>
+    </section>
+    <section id="options" hidden>
+      <h2 data-i="add"></h2>
       <form>
         <label for="key" data-i="type"></label><select id="key"></select>
         <label for="origin" data-i="url"></label>
@@ -26,13 +60,11 @@
         <p data-i="trust"></p>
         <p role="status" id="saved"></p>
       </form>
-    </details>
-    <details>
-      <summary data-i="local"></summary>
+      <h2 data-i="local"></h2>
       <p data-i="notice"></p>
       <label class="row"><input type="checkbox" id="bridge"><span data-i="enable"></span></label>
       <p id="online" role="status"></p>
-    </details>
+    </section>
   </main>
 </body>
 </html>

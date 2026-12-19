@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Clover Firefox Portals",
-  "version": "1.0.0",
-  "description": "Open trusted portals, recognise sign-in screens and locate settings. Optional local Linux bridge. English and Polish.",
+  "version": "1.1.0",
+  "description": "Portal shortcuts, language checks and editable AI prompts. Optional Linux bridge. English and Polish.",
   "permissions": [
     "activeTab",
     "storage",

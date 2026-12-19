@@ -85,3 +85,17 @@ async function run(){
   console.log("OK · origins, scope, classification, highlight, expiry and shortcuts");
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
+vm.runInContext(read("prompts.js"),ctx);
+const ai=ctx.Drafts;
+assert.equal(ai.languages.length,16);
+assert.equal(Object.keys(ai.modes).length,5);
+for(const pl of [false,true]) for(const key of Object.keys(ai.modes)) for(const lang of ai.languages){
+  const passage='Example "quoted" passage.';
+  const draft=ai.compose(passage,key,lang,pl);
+  assert.ok(draft.includes(ai.language(lang,pl)) && draft.endsWith(JSON.stringify(passage)));
+}
+for(const blocked of ["","123456","password: sample-only","AB".repeat(1501),"otp=demo"])
+  assert.equal(ai.compose(blocked,"translate","pl",true),null);
+assert.equal(ai.compose("example","none","pl",false),null);
+assert.equal(ai.compose("example","translate","xx",false),null);
+console.log("OK · five prompt modes, sixteen languages, invalid and sensitive input");
