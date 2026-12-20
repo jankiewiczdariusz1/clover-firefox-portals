@@ -1,5 +1,9 @@
 "use strict";
 Object.assign(copy,{
+  cloudGuide:["Send goal to OpenAI · GPT-6 Luna","Wyślij cel do OpenAI · GPT-6 Luna"],
+  cloudNote:["Paid API. Sends your goal and control categories. Remove private data first.","Płatne API. Wyślesz cel i kategorie przycisków. Najpierw usuń prywatne dane."],
+  cloudFail:["Check the OpenAI helper configuration, connection and billing.","Sprawdź konfigurację pomocnika OpenAI, połączenie i rozliczenia API."],
+  cloudWorking:["Waiting for OpenAI…","Czekam na OpenAI…"],
   guideTitle:["Find a control","Wskaż przycisk"],
   goal:["What do you want to do? Omit personal data.","Co chcesz zrobić? Pomiń dane osobowe."],
   locate:["Ask local AI","Zapytaj lokalną AI"], diagnose:["Check errors","Sprawdź błędy"],
@@ -17,7 +21,7 @@ Object.assign(copy,{
   conflict:["Check for an existing record or a newer version.","Sprawdź, czy wpis już istnieje lub jest nowsza wersja."],
   wait:["Request limit. Wait before trying again.","Limit zapytań. Odczekaj przed ponowieniem."],
   invalidField:["Review marked fields. Check the expected format.","Sprawdź oznaczone pola i wymagany format."],
-  desk:["Local AI · PDF and voice","Lokalna AI · PDF i głos"],
+  desk:["AI · PDF and voice","AI · PDF i głos"],
   article:["Read article","Wczytaj artykuł"], articleFail:["No readable article on this portal.","Nie znaleziono artykułu na tym portalu."],
   labTip:["Open a separate tab for review before processing.","Otwiera osobną kartę z podglądem przed analizą."],
   search:["Search","Szukaj"], help:["Help","Pomoc"],profile:["Profile","Profil"],downloads:["Downloads","Pobrane"],
@@ -30,22 +34,24 @@ el("diagnose").onclick=async()=>{
     guideNote(errors.length?errors.map(t).join("\n"):t("noErrors"));
   } catch {guideNote(t("error"));}
 };
-el("locate").onclick=async()=>{
+el("locate").onclick=()=>locateControl(false);
+el("cloudGuide").onclick=e=>e.isTrusted && locateControl(true);
+async function locateControl(cloud){
   const text=el("goal").value.trim();
   if (!text || Drafts.sensitive(text)) return guideNote(t("blocked"));
-  el("locate").disabled=true;
-  guideNote(t("working"));
+  el("cloudGuide").disabled=el("locate").disabled=true;
+  guideNote(t(cloud?"cloudWorking":"working"));
   try {
     const binding=await pageRequest("targets");
     const choices=binding.choices;
     if (!choices.length) return guideNote(t("ambiguous"));
-    const {choice,error}=await browser.runtime.sendNativeMessage("pl.clover.portals_local",{op:"ai",task:"guide",text,choices});
-    if (error) return guideNote(t("localFail"));
+    const {choice,error}=await browser.runtime.sendNativeMessage("pl.clover.portals_local",{op:cloud?"luna":"ai",task:"guide",text,choices});
+    if (error) return guideNote(t(cloud?"cloudFail":"localFail"));
     if (!choices.includes(choice) || el("goal").value.trim()!==text ||
         !(await pageRequest("guide",{choice},binding)).ok) return guideNote(t("ambiguous"));
     guideNote(t("found")+" · "+t(["settings","language"].includes(choice)?choice+"Control":choice));
-  } catch {guideNote(t("error")+" "+t("localFail"));}
-  finally {el("locate").disabled=false;}
+  } catch {guideNote(t("error")+" "+t(cloud?"cloudFail":"localFail"));}
+  finally {el("cloudGuide").disabled=el("locate").disabled=false;}
 };
 async function openDesk(text,cut=false,task="summary") {
   const bg=await browser.runtime.getBackgroundPage();

@@ -4,9 +4,12 @@ document.documentElement.lang=pl?"pl":"en";
 const $=id=>document.getElementById(id);
 const tr=(en,polish)=>pl?polish:en;
 const labels={
-  title:["Local AI","Lokalna AI"],
-  privacy:["Review and remove secrets. The local Linux helper receives the selected PDF. Only Run sends the preview to local Ollama. Check the answer against the original.",
-    "Sprawdź tekst i usuń sekrety. Wybrany PDF otrzyma lokalny program w Linuksie. Dopiero przycisk Uruchom przekazuje podgląd lokalnej Ollamie. Porównaj odpowiedź z oryginałem."],
+  title:["Text and documents","Tekst i dokumenty"],
+  cloudNote:["Paid cloud API. This button sends the displayed text, task and reply language to OpenAI. Remove confidential data first.",
+    "Płatne API w chmurze. Poniższy przycisk wyśle do OpenAI tekst z podglądu, zadanie i język odpowiedzi. Najpierw usuń poufne dane."],
+  luna:["Send to OpenAI · GPT-6 Luna","Wyślij do OpenAI · GPT-6 Luna"],
+  privacy:["Review and remove secrets. The local Linux helper receives the selected PDF. Run locally uses Ollama on this device. Check the answer against the original.",
+    "Sprawdź tekst i usuń sekrety. Wybrany PDF otrzyma lokalny program w Linuksie. Przycisk „Uruchom lokalnie” korzysta z Ollamy na tym komputerze. Porównaj odpowiedź z oryginałem."],
   pdf:["Open PDF · 8 MiB","Otwórz PDF · 8 MiB"],clear:["Clear","Wyczyść"],
   inputLabel:["Preview · up to 8,000 characters","Podgląd · do 8000 znaków"],answer:["Model answer","Odpowiedź modelu"],
   mode:["Task","Zadanie"],language:["Reply language","Język odpowiedzi"],run:["Run locally","Uruchom lokalnie"]
@@ -82,19 +85,23 @@ $("voice").onclick=async()=>{
       tr("Clover Voice is busy.","Clover Voice jest zajęty."));
   } catch {notice(tr("Launch Clover Voice and check the desktop helper.","Uruchom Clover Voice i sprawdź program pomocniczy."));}
 };
-$("run").onclick=async()=>{
+$("run").onclick=()=>analyze(false);
+$("luna").onclick=e=>e.isTrusted && analyze(true);
+async function analyze(cloud){
   const text=$("source").value.trim();
   if (!text || Drafts.sensitive(text)) return status(tr("Enter text without secrets.","Wpisz tekst bez danych poufnych."));
   const stamp=++revision;
   $("out").value="";
-  $("run").disabled=true;
-  status(tr("Working locally…","Pracuję lokalnie…"));
+  $("luna").disabled=$("run").disabled=true;
+  status(cloud?tr("Waiting for OpenAI…","Czekam na OpenAI…"):tr("Working locally…","Pracuję lokalnie…"));
   try {
-    const r=await native({op:"ai",text,task:$("task").value,lang:$("lang").value});
-    if (!r.text) throw new Error();
+    const r=await native({op:cloud?"luna":"ai",text,task:$("task").value,lang:$("lang").value});
     if (stamp!==revision) return;
+    if (cloud && r.error==="quota") return status(tr("OpenAI limit. Check billing or try later.","Limit OpenAI. Sprawdź rozliczenia lub spróbuj później."));
+    if (cloud && r.error==="sensitive") return status(tr("Remove sensitive text first.","Najpierw usuń dane poufne."));
+    if (!r.text) throw new Error();
     $("out").value=r.text;
-    status(r.cut?tr("Partial answer.","Odpowiedź skrócona."):tr("Verify facts and numbers.","Sprawdź fakty i liczby."));
-  } catch {if (stamp===revision) status(unavailable+" Ollama · qwen2.5:7b-instruct");}
-  finally {$("run").disabled=false;}
+    status((cloud?"OpenAI · GPT-6 Luna · ":"Ollama · ")+(r.cut?tr("Partial answer.","Odpowiedź skrócona."):tr("Verify facts and numbers.","Sprawdź fakty i liczby.")));
+  } catch {if (stamp===revision) status(cloud?tr("Check the OpenAI helper, access key and connection.","Sprawdź pomocnika OpenAI, klucz i połączenie."):unavailable+" Ollama · qwen2.5:7b-instruct");}
+  finally {$("luna").disabled=$("run").disabled=false;}
 };

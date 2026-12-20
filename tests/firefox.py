@@ -74,6 +74,12 @@ def run(home, server):
     shutil.copyfile(ROOT/"toolbar"/"translate.css",ext/"translate.css")
     file = ext / "assistant.js"
     file.write_text(file.read_text().replace('startsWith("https://")', 'startsWith("http://127.0.0.1:")'))
+    # Record only synthetic cloud calls in the isolated test. No network or credentials.
+    file = ext / "desk.js"
+    file.write_text(file.read_text().replace(
+        "const native=msg=>browser.runtime.sendNativeMessage",
+        'window.testCloud=[]; const native=msg=>msg.op==="luna" ? '
+        '(window.testCloud.push(msg),Promise.resolve({text:"Test result"})) : browser.runtime.sendNativeMessage'))
     file = ext / "background.js"
     file.write_text(file.read_text().replace("setBridge(bridge)", "setBridge(true)") + """
 browser.tabs.onUpdated.addListener(async (id, info) => {
@@ -150,6 +156,14 @@ browser.tabs.onUpdated.addListener(async (id, info) => {
   await new Promise(resolve=>setTimeout(resolve,300));
   const field=k=>desk.contentDocument.getElementById(k);
   if (globalThis.cloverDrafts.has(key) || field("source").value!==article.text) return;
+  if (!field("luna").textContent.includes("OpenAI") || !el("cloudGuide").textContent.includes("OpenAI")) return;
+  field("luna").click();
+  if (desk.contentWindow.testCloud.length!==0) return;
+  await desk.contentWindow.analyze(true);
+  const calls=desk.contentWindow.testCloud;
+  if (calls.length!==1 || calls[0].text!==article.text || calls[0].op!=="luna" || calls[0].task!=="summary") return;
+  if (field("out").value!=="Test result") return;
+  await log("cloud-isolation-ok");
   field("clear").click();
   if (field("source").value) return;
   await log("desk-and-guide-ok");
@@ -201,7 +215,7 @@ browser.tabs.onUpdated.addListener(async (id, info) => {
   if (!field('out').value.includes("14")) {await log("ai-failed");return;}
   await log("local-ai-ok");
 """.replace("SAMPLE_DATA",base64.b64encode(sample.getvalue()).decode())
-        file.write_text(file.read_text().replace('  field("clear").click();', check+'  field("clear").click();'))
+        file.write_text(file.read_text().replace('  await log("cloud-isolation-ok");', check+'  await log("cloud-isolation-ok");'))
     with tempfile.TemporaryFile() as logs:
         proc = subprocess.Popen([sys.argv[1], "run", "-s", str(ext), "-f", sys.argv[2],
                                  "--no-reload", "--no-input", "--start-url", "about:blank",

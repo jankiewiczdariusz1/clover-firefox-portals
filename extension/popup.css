@@ -66,3 +66,8 @@ body.desk{width:min(100%,960px);margin:2vh auto;font-size:16px}
 .desk .columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 #notice{color:var(--green);font-weight:600}
 @media(max-width:680px){.desk .columns{grid-template-columns:1fr}.desk .row{flex-wrap:wrap}}
+
+.cloud{margin-top:12px;padding:10px 12px;border:1px solid var(--edge);background:var(--card);border-radius:12px}
+.cloud p{margin:0 0 8px}
+.cloud button{width:100%;font-weight:600;background:#344591;color:white}
+button:disabled{opacity:.55;cursor:wait}

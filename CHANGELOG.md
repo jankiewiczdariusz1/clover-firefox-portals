@@ -1,3 +1,10 @@
+# 1.4.0
+
+- Review text, choose a task and explicitly send it to the paid OpenAI GPT-6 Luna API. A separate control sends a navigation goal and supported control categories.
+- Update the Linux helpers to enable cloud actions. Keep the key outside Firefox. Local actions continue to work independently.
+- Open the optional Polish PyQt5 window for text and local PDF preview.
+- Install the Mozilla-signed XPI manually. Firefox permissions and the extension ID remain unchanged.
+
 # 1.3.1
 
 - Mozilla-signed desktop XPI for self-distribution. Install future updates manually.

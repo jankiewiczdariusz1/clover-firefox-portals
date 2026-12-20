@@ -15,9 +15,17 @@ Matching uses local English and Polish rules for labels, types and autocomplete.
 ## Page assistance and local AI
 
 - **Portals → Check errors** offers model-free hints for recognised visible messages and invalid fields. **Ask local AI** uses your goal and generic control categories to highlight a unique match for eight seconds. You make every click.
-- **Language & AI → Read article** previews visible article or main text on a saved portal. **Local AI · PDF and voice** opens a review tab for typed or imported text. Choose a text PDF up to 8 MiB. Review up to 20 pages and 8,000 characters, remove secrets and choose **Run locally**. Scans require separate OCR. Compare model output to the source.
+- **Language & AI → Read article** previews visible article or main text on a saved portal. **AI · PDF and voice** opens a review tab for typed or imported text. Choose a text PDF up to 8 MiB. Review up to 20 pages and 8,000 characters, remove secrets and choose **Run locally**. Scans require separate OCR. Compare model output to the source.
 - **Clover Voice** checks dictation availability and focuses the preview. On KDE with Clover Voice running, press **Ctrl+Alt+D** to start and again to finish. Keep the field focused. **Esc** cancels.
 - Install the Linux helpers below. The CLI switch can stay off. Use local Ollama with `qwen2.5:7b-instruct` already installed for AI, Poppler's `pdftotext` for PDFs and `gdbus` for Clover Voice status. No model download or cloud fallback is built into the extension.
+
+## Optional OpenAI cloud in version 1.4
+
+Version 1.3.1 supports local inference only. With the 1.4.0 extension and helper, **Send to OpenAI** and **Send goal to OpenAI** use the paid GPT-6 Luna API. Check the [data sent](PRIVACY.md) first. Local actions stay local.
+
+Install the Linux helpers from the same release as the extension. To opt in, set `~/.config/clover-portals/luna-source` to `home-env` to read `OPENAI_API_KEY` from `~/.env` or `dedicated` to read it from `~/.config/clover-portals/openai.env`. Set directory mode 700 and file mode 600. Remove the source selector to disable. Never paste an API key in chat or commit it.
+
+With the helpers, API configuration and PyQt5 installed, run `python3 -IB native-host/luna_panel.py` for a standalone Polish review window for text and PDF files. This desktop option also works while the browser is running the previous extension version.
 
 ## Translate a page or prepare an AI prompt
 
@@ -25,7 +33,7 @@ Matching uses local English and Polish rules for labels, types and autocomplete.
 - **Language & AI** · Detect the language of a regular HTTPS tab on request. For AI, select a passage on a saved portal and press **Use selection**, or paste up to 3,000 characters yourself. Pick translation, summary, plain explanation, error diagnosis or next steps. Choose one of 16 reply languages. This choice controls the draft only. Firefox's own translation list is independent.
 - **Review first** · Edit the preview, remove personal or sensitive information and copy only if appropriate. Preview creates a draft without calling a model. The clipboard and its history may retain copied content. The CLI cannot read the draft. Opening a shortcut does not include text.
 
-[Download the toolbar](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-translate-toolbar-1.3.1.zip) · [Signed extension for desktop Firefox](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-portals-1.3.1.xpi) · [Skill ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/firefox-portals-skill-1.3.1.zip)
+[Download the toolbar](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.4.0/clover-translate-toolbar-1.4.0.zip) · [Signed extension for desktop Firefox](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.4.0/clover-portals-1.4.0.xpi) · [Skill ZIP](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.4.0/firefox-portals-skill-1.4.0.zip)
 
 ## Which sites work?
 
@@ -43,9 +51,9 @@ Ten public origins are preset. Other names are configurable shortcuts. All use t
 
 ## Installation
 
-**Clover Portals 1.3.1 is signed by Mozilla** and distributed outside the public AMO directory. Requires Firefox 142 or newer on desktop.
+**Clover Portals 1.4.0 is signed by Mozilla** and distributed outside the public AMO directory. Requires Firefox 142 or newer on desktop.
 
-1. Download the [signed XPI](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-portals-1.3.1.xpi) and [SHA256SUMS](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/SHA256SUMS). On Linux run `sha256sum --ignore-missing -c SHA256SUMS` in the download folder.
+1. Download the [signed XPI](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.4.0/clover-portals-1.4.0.xpi) and [SHA256SUMS](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.4.0/SHA256SUMS). On Linux run `sha256sum --ignore-missing -c SHA256SUMS` in the download folder.
 2. Unload any temporary copy through `about:debugging#/runtime/this-firefox` or restart when convenient. Open the XPI in Firefox or choose `about:addons` → gear icon → **Install Add-on From File**. Review the permissions and choose **Add**. Keep signature checks enabled.
 3. Open an ordinary HTTPS tab and find **Clover Portals** under Extensions. Select a shortcut or use **Options → My HTTPS portals**. Enter an origin such as `https://cloud.example.org` or `https://virtual.example.org:8006`. Do not enter a login path, account name or token.
 4. Visit the page you want to check. Click the extension and the check button. If several controls match, none is highlighted. The settings check only highlights a control. Form entry requires a separate preview and selection.

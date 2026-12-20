@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Clover Portals · Local AI</title>
+  <title>Clover Portals · AI</title>
   <link rel="stylesheet" href="popup.css">
   <script defer src="prompts.js"></script>
   <script defer src="desk.js"></script>
@@ -24,6 +24,9 @@
           <div><label for="lang" id="language"></label><select id="lang"></select></div>
         </div>
         <button id="run"></button>
+        <div class="cloud"><p id="cloudNote"></p>
+          <button id="luna" aria-describedby="cloudNote"></button>
+        </div>
       </div>
       <div>
         <label for="out" id="answer"></label>

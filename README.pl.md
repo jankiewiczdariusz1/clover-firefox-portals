@@ -28,10 +28,18 @@ Dopasowanie odbywa się lokalnie według polskich i angielskich etykiet, typu po
 
 - **Portale → Sprawdź błędy** rozpoznaje wybrane komunikaty, m.in. 403, 404, 409, 429, błędy serwera i niepoprawne pola. Wskazówki powstają lokalnie bez modelu.
 - **Portale → Zapytaj lokalną AI** przyjmuje krótki cel, np. „Chcę zmienić język”. Model otrzymuje cel i kategorie jednoznacznych elementów. Wskazanie trwa osiem sekund. Przyciski obsługujesz sam.
-- **Język i AI → Wczytaj artykuł** pobiera widoczne akapity z sekcji artykułu lub głównej części zapisanego portalu. **Lokalna AI · PDF i głos** otwiera kartę pracy z tekstem. Możesz także przenieść tu fragment z pola tekstowego. PDF z warstwą tekstową może mieć do 8 MiB. Podgląd obejmuje do 20 stron i 8000 znaków. Skany wymagają osobnego OCR. Sprawdź zakres i usuń dane wrażliwe przed wybraniem **Uruchom lokalnie**. Porównaj odpowiedź ze źródłem.
+- **Język i AI → Wczytaj artykuł** pobiera widoczne akapity z sekcji artykułu lub głównej części zapisanego portalu. **AI · PDF i głos** otwiera kartę pracy z tekstem. Możesz także przenieść tu fragment z pola tekstowego. PDF z warstwą tekstową może mieć do 8 MiB. Podgląd obejmuje do 20 stron i 8000 znaków. Skany wymagają osobnego OCR. Sprawdź zakres i usuń dane wrażliwe przed wybraniem **Uruchom lokalnie**. Porównaj odpowiedź ze źródłem.
 - **Clover Voice** sprawdza dostępność dyktowania i ustawia kursor w podglądzie. W działającym Clover Voice na KDE naciśnij **Ctrl+Alt+D**, podyktuj i powtórz skrót. **Esc** anuluje. Nie zmieniaj aktywnego pola podczas dyktowania.
 
-Do lokalnej AI, PDF i sprawdzania dostępności dyktowania zainstaluj programy pomocnicze według sekcji **Linux i Codex**. Przełącznik połączenia z Codexem może pozostać wyłączony. Potrzebne są odpowiednio działająca lokalna Ollama z modelem `qwen2.5:7b-instruct`, `pdftotext` z Popplera oraz Clover Voice i `gdbus`. Model przygotuj wcześniej. Dodatek nie pobiera modeli. Brak usługi kończy operację bez wysyłania treści do chmury.
+Do lokalnej AI, PDF i sprawdzania dostępności dyktowania zainstaluj programy pomocnicze według sekcji **Linux i Codex**. Przełącznik połączenia z Codexem może pozostać wyłączony. Potrzebne są odpowiednio działająca lokalna Ollama z modelem `qwen2.5:7b-instruct`, `pdftotext` z Popplera oraz Clover Voice i `gdbus`. Model przygotuj wcześniej. Dodatek nie pobiera modeli. Brak Ollamy kończy operację lokalną bez automatycznego przełączenia do chmury.
+
+## Opcjonalna chmura OpenAI w wersji 1.4
+
+Wersja 1.3.1 obsługuje wyłącznie lokalny model. Po aktualizacji rozszerzenia i pomocnika do wersji 1.4.0 przyciski **Wyślij do OpenAI · GPT-6 Luna** i **Wyślij cel do OpenAI · GPT-6 Luna** korzystają z płatnego API. Przed wysłaniem sprawdź tekst i [zakres przekazywanych danych](PRIVACY.md). Przyciski lokalne nadal wymagają Ollamy.
+
+Zainstaluj programy pomocnicze dla Linuksa z tego samego wydania co rozszerzenie. Pomocnik sprawdza prywatny plik `~/.config/clover-portals/luna-source`. Wartość `home-env` wybiera wpis `OPENAI_API_KEY` z `~/.env`. Wartość `dedicated` wybiera wpis z `~/.config/clover-portals/openai.env`. Ustaw uprawnienia 700 katalogu i 600 plików. Usuń plik wyboru źródła, aby wyłączyć połączenie. Nie wklejaj klucza do czatu ani repozytorium.
+
+Osobne okno do analizy tekstu i PDF można uruchomić po instalacji pomocników i PyQt5 poleceniem `python3 -IB native-host/luna_panel.py`. Wymaga powyższej konfiguracji API. Działa również z dotychczasową wersją Firefoksa bez zmiany jej przycisków.
 
 ## Tłumaczenie i pomoc AI
 
@@ -57,9 +65,9 @@ Pierwszych dziesięć serwisów mają gotowe adresy. Pozostałe pozycje to miejs
 
 ## Instalacja w Firefoksie
 
-**Clover Portals 1.3.1 ma podpis Mozilli** i jest dystrybuowany poza publicznym katalogiem AMO. Wersja desktopowa wymaga Firefoksa 142 lub nowszego.
+**Clover Portals 1.4.0 ma podpis Mozilli** i jest dystrybuowany poza publicznym katalogiem AMO. Wersja desktopowa wymaga Firefoksa 142 lub nowszego.
 
-1. Pobierz [podpisany plik XPI](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/clover-portals-1.3.1.xpi) i [sumy SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.3.1/SHA256SUMS). W Linuksie możesz wykonać `sha256sum --ignore-missing -c SHA256SUMS` w katalogu pobierania.
+1. Pobierz [podpisany plik XPI](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.4.0/clover-portals-1.4.0.xpi) i [sumy SHA-256](https://github.com/jankiewiczdariusz1/clover-firefox-portals/releases/download/v1.4.0/SHA256SUMS). W Linuksie możesz wykonać `sha256sum --ignore-missing -c SHA256SUMS` w katalogu pobierania.
 2. Jeśli masz tymczasową kopię, zakończ jej działanie w `about:debugging#/runtime/this-firefox` lub przy najbliższym zwykłym restarcie Firefoksa. Zachowaj włączoną weryfikację podpisów.
 3. Otwórz pobrany XPI w Firefoksie. Możesz też wybrać `about:addons` → koło zębate → **Zainstaluj dodatek z pliku**. Sprawdź uprawnienia, wybierz **Dodaj** i potwierdź, że Clover Portals jest włączony.
 4. W zwykłej karcie otwórz menu rozszerzeń i wybierz **Clover Portals**. W sekcji **Opcje → Moje portale HTTPS** możesz wpisać np. `https://cloud.example.org` lub `https://virtual.example.org:8006`. Wpisz tylko protokół, host i ewentualny port. Adres zapisuje się lokalnie.
